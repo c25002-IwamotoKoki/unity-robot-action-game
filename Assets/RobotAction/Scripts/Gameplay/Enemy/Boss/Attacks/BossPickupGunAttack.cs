@@ -2,7 +2,7 @@ using RobotAction.Gameplay.Parts.Weapons.Guns;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RobotAction.Gameplay.Enemy.Boss
+namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
     public class BossPickupGunAttack : BossAttackBase
     {

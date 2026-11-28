@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace RobotAction.Gameplay.Enemy.Boss
+namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
     [CreateAssetMenu(fileName = "BossRushAttackData", menuName = "Scriptable Objects/BossRushAttackData")]
     public class BossRushAttackData : ScriptableObject

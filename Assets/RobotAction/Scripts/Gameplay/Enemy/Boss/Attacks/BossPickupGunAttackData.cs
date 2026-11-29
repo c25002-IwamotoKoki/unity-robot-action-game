@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace RobotAction.Gameplay.Enemy.Boss
+namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
     [CreateAssetMenu(fileName = "BossPickupGunAttackData", menuName = "Scriptable Objects/BossPickupGunAttackData")]
     public class BossPickupGunAttackData : ScriptableObject

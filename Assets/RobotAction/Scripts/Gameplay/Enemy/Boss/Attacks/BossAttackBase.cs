@@ -1,7 +1,7 @@
 using RobotAction.Gameplay.Combat;
 using UnityEngine;
 
-namespace RobotAction.Gameplay.Enemy.Boss
+namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
     public abstract class BossAttackBase : MonoBehaviour
     {

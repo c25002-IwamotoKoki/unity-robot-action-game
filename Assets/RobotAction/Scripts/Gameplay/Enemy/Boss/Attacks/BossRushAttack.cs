@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace RobotAction.Gameplay.Enemy.Boss
+namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
     [RequireComponent(typeof(Rigidbody))]
     public sealed class BossRushAttack : BossAttackBase

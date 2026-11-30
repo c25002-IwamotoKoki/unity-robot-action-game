@@ -46,6 +46,9 @@ namespace RobotAction.Gameplay.Enemy.Boss
             //AttackStateであること自体が_currentAttackを保持している証拠なためnullチェックはしない
             if (_currentState == BossState.Attack)
             {
+                //攻撃中でも演出上相手の方を向き続ける
+                _owner.RotateTowardsPlayer();
+
                 //攻撃中に別の行動で上書きされることを防止
                 if (_currentAttack.IsExecuting) return;
 

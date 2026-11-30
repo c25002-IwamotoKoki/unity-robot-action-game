@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95f19a15da60e59499f52c81743c2d5c, type: 3}
   m_Name: SO_playerCameraFollow
   m_EditorClassIdentifier: Gameplay::RobotAction.Gameplay.Player.Camera.PlayerCameraFollowData
-  _rotateAmount: 5
-  _rotateSpeed: 3
+  _rotateAmount: 10
+  _rotateSpeed: 2

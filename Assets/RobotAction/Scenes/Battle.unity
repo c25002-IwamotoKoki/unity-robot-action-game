@@ -21528,6 +21528,8 @@ MonoBehaviour:
   _lookData: {fileID: 11400000, guid: 603d8449c32fc6244b3cc00631a20ca5, type: 2}
   _rightWeaponHandler: {fileID: 1456601139600328952}
   _leftWeaponHandler: {fileID: 3133254594904269246}
+  _cameraFollowControllerData: {fileID: 11400000, guid: e804ef607742e8d4bbd59499d69cb9c5, type: 2}
+  _cameraFollowPoint: {fileID: 5059895571547493676}
   _maxHealth: 10000
 --- !u!1 &2841534101054748980
 GameObject:

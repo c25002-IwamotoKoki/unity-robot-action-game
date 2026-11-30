@@ -20,7 +20,6 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
         private StackPool<MissileBullet> _bulletPool;
         private float _attackRange;
         private int _attackGeneration;
-        private bool _isAttacked;
 
         public override float AttackRange => _attackRange;
 
@@ -40,34 +39,34 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
                 launcherData.BulletPrefab,
                 _data.BulletCountPerAttack,
                 autoSetActive: false,
-                (item,pool) => item.Initialize(pool,launcherData)
+                (item, pool) => item.Initialize(pool, launcherData)
             );
         }
 
         private void OnDestroy()
         {
-           _cancelTokenSource.Cancel();
-           _cancelTokenSource.Dispose();
+            _cancelTokenSource.Cancel();
+            _cancelTokenSource.Dispose();
         }
 
         public override void Execute()
         {
-            if (_isAttacked) return;
+            if (IsExecuting) return;
 
             LaunchSalvoAsync(_attackGeneration).Forget();
 
-            _isAttacked = true;
+            IsExecuting = true;
         }
 
         private async UniTaskVoid LaunchSalvoAsync(int generation)
         {
             var cancelToken = _cancelTokenSource.Token;
 
-            for(int i = 0; i < _data.BulletCountPerAttack; i++)
+            for (int i = 0; i < _data.BulletCountPerAttack; i++)
             {
                 LaunchOnPointByIndex(i);
 
-                await UniTask.Delay(TimeSpan.FromSeconds(_data.StaggerInterval),cancellationToken: cancelToken);
+                await UniTask.Delay(TimeSpan.FromSeconds(_data.StaggerInterval), cancellationToken: cancelToken);
                 if (generation != _attackGeneration || !isActiveAndEnabled)
                 {
                     AttackEnd();
@@ -88,13 +87,13 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 
             var point = _launchPoints[loopIndex];
             bullet.SetAttackTargetLayer(_data.AttackTargetLayer);
-            bullet.transform.SetPositionAndRotation(point.position,point.rotation);
+            bullet.transform.SetPositionAndRotation(point.position, point.rotation);
             bullet.Fire(_player);
         }
 
         private void AttackEnd()
         {
-            _isAttacked = false;
+            IsExecuting = false;
             _attackGeneration++;
         }
     }

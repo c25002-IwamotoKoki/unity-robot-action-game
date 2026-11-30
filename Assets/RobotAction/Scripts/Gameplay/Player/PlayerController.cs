@@ -7,6 +7,7 @@ using RobotAction.Gameplay.Player.Look;
 using RobotAction.Gameplay.Sensors;
 using System;
 using UnityEngine;
+using RobotAction.Gameplay.Player.Camera;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -27,6 +28,8 @@ namespace RobotAction.Gameplay.Player
         [SerializeField] private PlayerLookData _lookData;
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
+        [SerializeField] private PlayerCameraFollowData _cameraFollowControllerData;
+        [SerializeField] private Transform _cameraFollowPoint;
         [SerializeField] private float _maxHealth;
 
         public float MaxHealth => _maxHealth;
@@ -43,6 +46,7 @@ namespace RobotAction.Gameplay.Player
         private EnergyCore _energyCore;
         private AutoLockSensor _autoLockSensor;
         private PlayerLookController _lookController;
+        private PlayerCameraFollowController _cameraFollowController;
         private int _selectTargetNum;
         private bool _isRightAttacking;
         private bool _isLeftAttacking;
@@ -63,6 +67,8 @@ namespace RobotAction.Gameplay.Player
             _autoLockSensor = new(transform, _autoLockSensorData, _targetBuffer);
 
             _lookController = new PlayerLookController(_lookData,owner:transform);
+
+            _cameraFollowController = new PlayerCameraFollowController(_cameraFollowPoint, player:transform,_cameraFollowControllerData);
         }
 
         private void OnEnable()
@@ -126,6 +132,18 @@ namespace RobotAction.Gameplay.Player
 
         private void LateUpdate()
         {
+            Vector2 rawInput = _inputReader.MoveDirection;
+            Vector3 moveDirection = transform.forward * rawInput.y + transform.right * rawInput.x;
+
+            if (moveDirection != Vector3.zero)
+            {
+                _cameraFollowController.TiltByMoveDirection(moveDirection.x,Time.deltaTime);
+            }
+            else
+            {
+                _cameraFollowController.ResetFollow(Time.deltaTime);
+            }
+
             if (_isLockOn && _targetBuffer.HasTarget)
             {
                 _selectTargetNum = Mathf.Clamp(_selectTargetNum, 0, _targetBuffer.Count - 1);

@@ -56,7 +56,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             }
         }
 
-        public void RotateTwordsToPlayer()
+        public void RotateTowardsPlayer()
         {
             Vector3 direction = (_player.position - transform.position).normalized;
 

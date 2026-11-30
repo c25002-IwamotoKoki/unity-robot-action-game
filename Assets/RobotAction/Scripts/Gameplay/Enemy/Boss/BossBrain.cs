@@ -24,8 +24,6 @@ namespace RobotAction.Gameplay.Enemy.Boss
         private BossState _currentState;
         private float _globalAttackTimer;
 
-        public BossState CurrentState => _currentState;
-
         public BossBrain(BossController owner, Transform player, IDamageable playerDamageable, float globalAttackInterval)
         {
             _owner = owner;
@@ -65,7 +63,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             }
 
             //‚±‚±‚Ü‚Åˆ—‚ª‰ñ‚Á‚Ä‚«‚Ä‚¢‚é‚È‚ç’Ç‚¢‚©‚¯‚éˆ—‚ğs‚¤
-            _owner.RotateTwordsToPlayer();
+            _owner.RotateTowardsPlayer();
             _owner.MoveForward();
             _owner.AvoidObstacleProcess();
         }

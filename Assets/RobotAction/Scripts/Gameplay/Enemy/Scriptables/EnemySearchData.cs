@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Scriptables
 {
-    [CreateAssetMenu(fileName = "EnemySarchData", menuName = "Scriptable Objects/EnemySarchData")]
+    [CreateAssetMenu(fileName = "EnemySarchData", menuName = "Enemy/SarchData")]
     public class EnemySearchData : ScriptableObject
     {
         [SerializeField]private float _searchRange;

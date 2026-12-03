@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Parts.Weapons.Guns
 {
-    [CreateAssetMenu(fileName = "GunData", menuName = "Scriptable Objects/EnergyGunData")]
+    [CreateAssetMenu(fileName = "GunData", menuName = "Weapon/Gun/EnergyGunData")]
     public class EnergyGunData : GunData
     {
         [SerializeField] private float _fireRate;

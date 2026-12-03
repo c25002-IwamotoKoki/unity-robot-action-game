@@ -20,7 +20,7 @@ namespace RobotAction.Infrastructure
         }
     }
 
-    [CreateAssetMenu(fileName = "AudioCatalog", menuName = "Scriptable Objects/AudioCatalog")]
+    [CreateAssetMenu(fileName = "AudioCatalog", menuName = "Audio/Catalog")]
     public class AudioCatalog : ScriptableObject
     {
         [SerializeField] private AudioInfo[] _audioInfos;

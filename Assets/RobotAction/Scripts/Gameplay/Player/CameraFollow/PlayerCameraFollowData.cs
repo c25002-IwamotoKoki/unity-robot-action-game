@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Player.Camera
 {
-    [CreateAssetMenu(fileName = "PlayerCameraFollowData", menuName = "Player/PlayerCameraFollowData")]
+    [CreateAssetMenu(fileName = "PlayerCameraFollowData", menuName = "Player/CameraFollowData")]
     public class PlayerCameraFollowData : ScriptableObject
     {
         [Header("Œ‹\‰e‹¿‚ª‹­‚¢‚½‚ßTd‚É’²®")]

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
-    [CreateAssetMenu(fileName = "BossRushAttackData", menuName = "Scriptable Objects/BossRushAttackData")]
+    [CreateAssetMenu(fileName = "BossRushAttackData", menuName = "Boss/BossRushAttackData")]
     public class BossRushAttackData : ScriptableObject
     {
         [SerializeField] private float _baseAttackPower;

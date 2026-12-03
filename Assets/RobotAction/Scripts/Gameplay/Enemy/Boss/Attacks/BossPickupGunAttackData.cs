@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
-    [CreateAssetMenu(fileName = "BossPickupGunAttackData", menuName = "Scriptable Objects/BossPickupGunAttackData")]
+    [CreateAssetMenu(fileName = "BossPickupGunAttackData", menuName = "Boss/PickupGunAttackData")]
     public class BossPickupGunAttackData : ScriptableObject
     {
         [Header("銃が動的に変わるためインスペクター上であらかじめ攻撃範囲を設定")]

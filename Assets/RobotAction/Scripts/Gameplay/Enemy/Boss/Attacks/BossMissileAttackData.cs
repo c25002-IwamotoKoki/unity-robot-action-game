@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 {
-    [CreateAssetMenu(fileName = "BossMissileAttackData", menuName = "Scriptable Objects/BossMissileAttackData")]
+    [CreateAssetMenu(fileName = "BossMissileAttackData", menuName = "Boss/MissileAttackData")]
     public class BossMissileAttackData : ScriptableObject
     {
         [SerializeField] private MissileLauncherData _launcherData;

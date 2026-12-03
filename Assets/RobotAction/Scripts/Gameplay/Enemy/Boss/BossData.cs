@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Boss
 {
-    [CreateAssetMenu(fileName = "BossData", menuName = "Scriptable Objects/BossData")]
+    [CreateAssetMenu(fileName = "BossData", menuName = "Boss/BossData")]
     public class BossData : ScriptableObject
     {
         [SerializeField] private float _maxHealth;

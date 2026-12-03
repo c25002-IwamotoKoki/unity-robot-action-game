@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Sensors
 {
-    [CreateAssetMenu(fileName = "AutoLockSensorData", menuName = "Scriptable Objects/AutoLockSensorData")]
+    [CreateAssetMenu(fileName = "AutoLockSensorData", menuName = "Sensor/AutoLock")]
     public class AutoLockSensorData : ScriptableObject
     {
         [SerializeField, Min(1)] private int _maxSearch;

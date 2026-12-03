@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Parts.Weapons.Missiles
 {
-    [CreateAssetMenu(fileName = "MissileData", menuName = "Scriptable Objects/MissileData")]
+    [CreateAssetMenu(fileName = "MissileData", menuName = "Weapon/Missile/MissileData")]
     public class MissileLauncherData : ScriptableObject
     {
         [SerializeField] private MissileBullet _bulletPrefab;

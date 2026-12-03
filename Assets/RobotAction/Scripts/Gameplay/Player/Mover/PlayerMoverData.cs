@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Player.Mover
 {
-    [CreateAssetMenu(fileName = "PlayerMoverData", menuName = "Scriptable Objects/PlayerMoverData")]
+    [CreateAssetMenu(fileName = "PlayerMoverData", menuName = "Player/MoverData")]
     public class PlayerMoverData : ScriptableObject
     {
         [Header("Basic Movement")]

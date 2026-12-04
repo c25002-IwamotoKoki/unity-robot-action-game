@@ -117,7 +117,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             //è„ãLèàóùÇÃãt
             if (Physics.Raycast(leftEdge, hitBoxModel.forward, _data.AvoidObstacleDistance, _data.ObstacleLayer))
             {
-                Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (-hitBoxModel.right + -hitBoxModel.forward);
+                Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (hitBoxModel.right + -hitBoxModel.forward);
                 _rididbody.MovePosition(_rididbody.position + avoidOffset);
             }
         }

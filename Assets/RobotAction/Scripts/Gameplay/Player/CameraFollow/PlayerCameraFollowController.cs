@@ -38,7 +38,7 @@ namespace RobotAction.Gameplay.Player.Camera
 
         public void ResetFollow(float deltaTime)
         {
-            if (!_isDefaultState || deltaTime <= 0f) return;
+            if (_isDefaultState || deltaTime <= 0f) return;
 
             _currentRoll = Mathf.Lerp(_currentRoll,0f,_data.RotateSpeed * deltaTime);
 
@@ -51,7 +51,7 @@ namespace RobotAction.Gameplay.Player.Camera
             }
 
             Quaternion toDefault = Quaternion.Euler(0f,0f,_currentRoll);
-            _followPoint.rotation = _defaultFollowLocalRotation * toDefault;
+            _followPoint.localRotation = _defaultFollowLocalRotation * toDefault;
         }
     }
 }

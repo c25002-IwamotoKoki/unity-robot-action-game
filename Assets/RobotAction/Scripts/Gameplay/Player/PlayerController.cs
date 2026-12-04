@@ -137,7 +137,7 @@ namespace RobotAction.Gameplay.Player
 
             if (moveDirection != Vector3.zero)
             {
-                _cameraFollowController.TiltByMoveDirection(moveDirection.x,Time.deltaTime);
+                _cameraFollowController.TiltByMoveDirection(rawInput.x,Time.deltaTime);
             }
             else
             {

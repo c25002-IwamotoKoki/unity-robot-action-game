@@ -97,8 +97,10 @@ namespace RobotAction.Gameplay.Player
 
         private void Update()
         {
-            _autoLockSensor?.Tick(Time.deltaTime, transform.position);
-            _energyCore?.Tick(Time.deltaTime);
+            float deltaTime = Time.deltaTime;
+
+            _autoLockSensor?.Tick(deltaTime, transform.position);
+            _energyCore?.Tick(deltaTime);
 
             Vector2 rawInput = _inputReader.MoveDirection;
             Vector3 moveDirection = transform.forward * rawInput.y + transform.right * rawInput.x;
@@ -133,20 +135,21 @@ namespace RobotAction.Gameplay.Player
         private void LateUpdate()
         {
             Vector2 rawInput = _inputReader.MoveDirection;
+            float deltaTime = Time.deltaTime;
 
             //ÉvÉåÉCÉÑÅ[äÓèÄÇÃà⁄ìÆï˚å¸Ç≈åXÇØÇΩÇ¢ÇΩÇﬂrawInputÇÇªÇÃÇ‹Ç‹ìnÇ∑
-            _cameraFollowController.LateTick(Time.deltaTime,rawInput);
+            _cameraFollowController.LateTick(deltaTime,rawInput);
 
             if (_isLockOn && _targetBuffer.HasTarget)
             {
                 _selectTargetNum = Mathf.Clamp(_selectTargetNum, 0, _targetBuffer.Count - 1);
 
                 var target = _targetBuffer.CurrentTarget;
-                _lookController.TrackingTarget(target, Time.deltaTime);
+                _lookController.TrackingTarget(target, deltaTime);
             }
             else
             {
-                _lookController.UpdateYawRotation(_inputReader.LookValue.x, Time.deltaTime, _inputReader.IsMouseLook);
+                _lookController.UpdateYawRotation(_inputReader.LookValue.x, deltaTime, _inputReader.IsMouseLook);
             }
         }
 

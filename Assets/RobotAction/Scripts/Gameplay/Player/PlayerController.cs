@@ -133,16 +133,9 @@ namespace RobotAction.Gameplay.Player
         private void LateUpdate()
         {
             Vector2 rawInput = _inputReader.MoveDirection;
-            Vector3 moveDirection = transform.forward * rawInput.y + transform.right * rawInput.x;
 
-            if (moveDirection != Vector3.zero)
-            {
-                _cameraFollowController.TiltByMoveDirection(rawInput.x,Time.deltaTime);
-            }
-            else
-            {
-                _cameraFollowController.ResetFollow(Time.deltaTime);
-            }
+            //ƒvƒŒƒCƒ„[Šî€‚ÌˆÚ“®•ûŒü‚ÅŒX‚¯‚½‚¢‚½‚ßrawInput‚ğ‚»‚Ì‚Ü‚Ü“n‚·
+            _cameraFollowController.LateTick(Time.deltaTime,rawInput);
 
             if (_isLockOn && _targetBuffer.HasTarget)
             {

@@ -9,6 +9,7 @@ namespace RobotAction.Gameplay.Player.Camera
         private readonly PlayerCameraFollowData _data;
         private readonly Quaternion _defaultFollowLocalRotation;
 
+        private Vector2 _currentMoveDirection;
         private float _currentRoll;
         private bool _isDefaultState = true;
 
@@ -21,9 +22,24 @@ namespace RobotAction.Gameplay.Player.Camera
             _defaultFollowLocalRotation = _followPoint.localRotation;
         }
 
-        public void TiltByMoveDirection(float moveDirectionX, float deltaTime)
+        public void LateTick(float deltaTime,Vector2 moveDirection)
         {
             if (deltaTime <= 0f) return;
+
+            _currentMoveDirection = moveDirection;
+
+            if (_currentMoveDirection == Vector2.zero)
+            {
+                ResetFollow(deltaTime);
+                return;
+            }
+
+            TiltByMoveDirection(_currentMoveDirection.x,deltaTime);
+        }
+
+        private void TiltByMoveDirection(float moveDirectionX, float deltaTime)
+        {
+            if (moveDirectionX == 0f) return;
 
             float rotateAmount = _data.RotateAmount;
             float targetRoll = Mathf.Clamp(-moveDirectionX * rotateAmount, -rotateAmount, rotateAmount);

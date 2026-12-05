@@ -70,6 +70,8 @@ namespace RobotAction.Gameplay.Enemy
 
         protected virtual void Died()
         {
+            if (_isDead) return;
+
             OnDied?.Invoke(this);
             _ownerPool.Release(this);
             _isDead = true;

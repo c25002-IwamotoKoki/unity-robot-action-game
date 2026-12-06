@@ -8,7 +8,7 @@ namespace RobotAction.Gameplay.Sensors
         public Transform CurrentTarget { get; set; }
 
 
-        private readonly List<Transform> _detectedTarget;
+        private readonly List<ITargetable> _detectedTarget;
         private readonly HashSet<Transform> _targetSet;
 
         public int Count => _detectedTarget.Count;
@@ -21,7 +21,7 @@ namespace RobotAction.Gameplay.Sensors
             _targetSet = new(capacity);
         }
 
-        public void UpdateTargets(IReadOnlyList<Transform> targets)
+        public void UpdateTargets(IReadOnlyList<ITargetable> targets)
         {
             _detectedTarget.Clear();
             _targetSet.Clear();
@@ -29,13 +29,13 @@ namespace RobotAction.Gameplay.Sensors
             for(int i = 0; i < targets.Count; i++)
             {
                 _detectedTarget.Add(targets[i]);
-                _targetSet.Add(targets[i]);
+                _targetSet.Add(targets[i].Transform);
             }       
         }
 
         public Transform GetByIndex(int index)
         {
-            return _detectedTarget[index];
+            return _detectedTarget[index].Transform;
         }
 
         public bool Contains(Transform target)

@@ -20,7 +20,7 @@ namespace RobotAction.Gameplay.Sensors
         private readonly AutoLockSensorData _data;
         private readonly TargetBuffer _targetBuffer;
         private readonly Collider[] _detectedColliders;
-        private readonly List<Transform> _detectedTargets;
+        private readonly List<ITargetable> _detectedTargets;
 
         private float _searchCoolTimer;
 
@@ -30,7 +30,7 @@ namespace RobotAction.Gameplay.Sensors
             _data = data;
             _targetBuffer = buffer;
             _detectedColliders = new Collider[_data.MaxSearch];
-            _detectedTargets = new List<Transform>(_data.MaxSearch);
+            _detectedTargets = new List<ITargetable>(_data.MaxSearch);
         }
 
         public void Tick(float deltaTime, Vector3 searchOrigin)
@@ -87,7 +87,7 @@ namespace RobotAction.Gameplay.Sensors
 
                 if (_detectedColliders[i].TryGetComponent(out ITargetable Target))
                 {
-                    _detectedTargets.Add(Target.Transform);
+                    _detectedTargets.Add(Target);
                 }
             }
 
@@ -102,13 +102,13 @@ namespace RobotAction.Gameplay.Sensors
             {
                 for (int j = i + 1; j < _detectedTargets.Count; j++)
                 {
-                    float sqrDistanceI = (_detectedTargets[i].position - _owner.position).sqrMagnitude;
-                    float sqrDistanceJ = (_detectedTargets[j].position - _owner.position).sqrMagnitude;
+                    float sqrDistanceI = (_detectedTargets[i].Transform.position - _owner.position).sqrMagnitude;
+                    float sqrDistanceJ = (_detectedTargets[j].Transform.position - _owner.position).sqrMagnitude;
 
                     //後ろ側の敵jが前側の敵iよりも近い位置にいるならスワップ
                     if (sqrDistanceJ < sqrDistanceI)
                     {
-                        Transform temp = _detectedTargets[i];
+                        var temp = _detectedTargets[i];
                         _detectedTargets[i] = _detectedTargets[j];
                         _detectedTargets[j] = temp;
                     }

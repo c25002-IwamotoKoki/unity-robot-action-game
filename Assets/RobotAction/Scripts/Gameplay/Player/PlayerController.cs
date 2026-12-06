@@ -256,7 +256,7 @@ namespace RobotAction.Gameplay.Player
                     _targetBuffer.Count - 1
                 );
 
-                _targetBuffer.CurrentTarget = _targetBuffer.GetByIndex(_selectTargetNum);
+                _targetBuffer.SetCurrentTargetByIndex(_selectTargetNum);
             }
         }
 
@@ -271,7 +271,7 @@ namespace RobotAction.Gameplay.Player
                     _targetBuffer.Count - 1
                 );
 
-                _targetBuffer.CurrentTarget = _targetBuffer.GetByIndex(_selectTargetNum);
+                _targetBuffer.SetCurrentTargetByIndex(_selectTargetNum);
             }
         }
     }

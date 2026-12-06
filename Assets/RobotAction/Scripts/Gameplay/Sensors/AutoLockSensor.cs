@@ -51,9 +51,14 @@ namespace RobotAction.Gameplay.Sensors
             //Å‚à‹ß‚¢“G‚ğ©“®‚ÅƒƒbƒNƒIƒ“‚·‚é
             if (currentTarget == null || !_targetBuffer.Contains(currentTarget))
             {
-                _targetBuffer.CurrentTarget = _targetBuffer.HasTarget
-                    ? _targetBuffer.GetByIndex(0)
-                    : null;
+                if(_targetBuffer.HasTarget)
+                {
+                    _targetBuffer.SetCurrentTargetByIndex(0);
+                }
+                else
+                {
+                    _targetBuffer.ClearCurrentTarget();
+                }
             }
         }
 

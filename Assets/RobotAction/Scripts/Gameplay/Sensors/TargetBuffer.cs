@@ -5,7 +5,8 @@ namespace RobotAction.Gameplay.Sensors
 {
     public class TargetBuffer
     {
-        public Transform CurrentTarget { get; set; }
+        public Transform CurrentTarget { get; private set; }
+        public ITargetable CurrentTargetable { get; private set; }
 
 
         private readonly List<ITargetable> _detectedTarget;
@@ -36,6 +37,18 @@ namespace RobotAction.Gameplay.Sensors
         public Transform GetByIndex(int index)
         {
             return _detectedTarget[index].Transform;
+        }
+
+        public void SetCurrentTargetByIndex(int index)
+        {
+            CurrentTargetable = _detectedTarget[index];
+            CurrentTarget = CurrentTargetable.Transform;
+        }
+
+        public void ClearCurrentTarget()
+        {
+            CurrentTarget = null;
+            CurrentTargetable = null;
         }
 
         public bool Contains(Transform target)

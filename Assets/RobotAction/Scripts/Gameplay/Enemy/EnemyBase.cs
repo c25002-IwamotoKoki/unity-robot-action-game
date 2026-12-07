@@ -22,6 +22,7 @@ namespace RobotAction.Gameplay.Enemy
 
         protected Blackboard _blackboard;
 
+        private EnemyManager _ownerManager;
         private Transform _thisTransform;
         private StateMachine _stateMachine;
         private PatrolState _patrolState;
@@ -76,6 +77,8 @@ namespace RobotAction.Gameplay.Enemy
 
             OnDied?.Invoke(this);
             _isDead = true;
+            if (_ownerManager != null) _ownerManager.OnEnemyDied();
+            gameObject.SetActive(false);
         }
 
         public void SearchNearlyTarget()
@@ -113,6 +116,11 @@ namespace RobotAction.Gameplay.Enemy
         public void Move(Vector3 direction)
         {
             transform.position += direction * _data.MoveSpeed * Time.deltaTime;
+        }
+
+        public void SetOwnerManager(EnemyManager ownerManager)
+        {
+            _ownerManager = ownerManager;
         }
     }
 }

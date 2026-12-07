@@ -64,7 +64,7 @@ namespace RobotAction.Gameplay.Battle
             _currentPhase = BattlePhase.Defeated;
         }
 
-        private void HandleEnemyDied()
+        public void OnEnemyDiedProcess()
         {
             //モブバトルでないときにカウントする必要はないためガード
             if (_currentPhase != BattlePhase.MobBattle) return;

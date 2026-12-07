@@ -12,6 +12,8 @@ namespace RobotAction.Gameplay.Enemy.Boss
         [SerializeField] private float _avoidObstacleSpeed;
         [SerializeField] private float _globalAttackInterval;
         [SerializeField] private LayerMask _obstacleLayer;
+        [SerializeField] private Vector3 _healthBarOffset;
+
 
         public float MaxHealth => _maxHealth;
         public float MoveSpeed => _moveSpeed;
@@ -20,5 +22,6 @@ namespace RobotAction.Gameplay.Enemy.Boss
         public float AvoidObstacleSpeed => _avoidObstacleSpeed;
         public float GlobalAttackInterval => _globalAttackInterval;
         public LayerMask ObstacleLayer => _obstacleLayer;
+        public Vector3 HealthBarOffset => _healthBarOffset;
     }
 }

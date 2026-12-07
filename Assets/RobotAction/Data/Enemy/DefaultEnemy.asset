@@ -18,3 +18,4 @@ MonoBehaviour:
   _moveSpeed: 10
   _rotateSpeed: 5
   _periodicTickInterval: 0.5
+  _healthBarOffset: {x: 0, y: 6, z: 0}

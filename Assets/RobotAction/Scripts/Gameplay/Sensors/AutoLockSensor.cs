@@ -13,6 +13,22 @@ namespace RobotAction.Gameplay.Sensors
             ? _targetBuffer.CurrentTarget.position
             : Vector3.zero;
 
+        public Vector3 TargetHealthBarOffset => 
+            _targetBuffer.HasTarget
+            ? _targetBuffer.CurrentTargetable.HealthBarOffset
+            : Vector3.zero;
+
+        public float TargetNormalizedHealth
+        {
+            get
+            {
+                //fillAmount‚Åg‚¦‚é’l‚ğ•Ô‚·‚½‚ß‚ÌƒQƒbƒ^[
+                var target = _targetBuffer.CurrentTargetable;
+                if (target == null || target.MaxHealth <= 0f) return 0f;
+                return Mathf.Clamp01(target.CurrentHealth / target.MaxHealth);
+            }
+        }
+
         public bool HasLockOnTarget => _targetBuffer.CurrentTarget != null;
         public bool IsActive { get; private set; }
 
@@ -58,6 +74,7 @@ namespace RobotAction.Gameplay.Sensors
                 else
                 {
                     _targetBuffer.ClearCurrentTarget();
+                    //”O‚Ì‚½‚ß0œZ–h~‚ÅMax‚É1f‚ğ‘ã“ü
                 }
             }
         }

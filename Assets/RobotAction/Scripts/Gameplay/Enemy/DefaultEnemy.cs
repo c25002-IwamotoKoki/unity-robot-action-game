@@ -3,7 +3,6 @@ using RobotAction.Gameplay.Parts;
 using RobotAction.Gameplay.Parts.Weapons;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
 using UnityEngine;
-using UnityEngine.Pool;
 
 namespace RobotAction.Gameplay.Enemy
 {
@@ -40,6 +39,12 @@ namespace RobotAction.Gameplay.Enemy
             _leftWeaponHandler.OnWeaponEquipped += HandleWeaponEquipped;
         }
 
+        private void Start()
+        {
+            EquipRandomCatalogWeapon(_rightWeaponHandler);
+            EquipRandomCatalogWeapon(_leftWeaponHandler);
+        }
+
         protected override void Update()
         {
             if (!_canRush)
@@ -60,14 +65,6 @@ namespace RobotAction.Gameplay.Enemy
         {
             _rightWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
             _leftWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
-        }
-
-        public override void OnCreated(IObjectPool<EnemyBase> ownerPool)
-        {
-            base.OnCreated(ownerPool);
-
-            EquipRandomCatalogWeapon(_rightWeaponHandler);
-            EquipRandomCatalogWeapon(_leftWeaponHandler);
         }
 
         /// <summary>
@@ -126,13 +123,6 @@ namespace RobotAction.Gameplay.Enemy
             }
 
             _canRush = false;
-        }
-
-        public override void OnGet()
-        {
-            base.OnGet();
-            _rushRateTimer = 0;
-            _canRush = true;
         }
 
         protected override void Died()

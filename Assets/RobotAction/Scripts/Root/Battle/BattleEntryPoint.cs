@@ -1,5 +1,4 @@
 using RobotAction.Core.Scene;
-using RobotAction.Gameplay.Enemy;
 using RobotAction.Gameplay.Player;
 using RobotAction.UI.Player;
 using RobotAction.UI.Game;
@@ -17,7 +16,6 @@ namespace RobotAction.Root.Battle
     {
         [SerializeField] private PlayerController _player;
         [SerializeField] private PlayerStatusHudView _playerStatusHudView;
-        [SerializeField] private RandomAreaEnemyGenerator _randomAreaEnemyGenerator;
         [SerializeField] private GameHudView _gameHudView;
         [SerializeField] private LockOnHudView _lockOnHudView;
         [SerializeField] private BossController _bossController;
@@ -50,7 +48,6 @@ namespace RobotAction.Root.Battle
 
             _batteFlowController = new BattleFlowController(
                 playerStatus: _player,
-                _randomAreaEnemyGenerator,
                 _bossController,
                 _requiredKillCount
             );

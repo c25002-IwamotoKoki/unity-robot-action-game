@@ -1,15 +1,13 @@
 using RobotAction.Gameplay.Combat;
 using RobotAction.Gameplay.Player;
-using RobotAction.Gameplay.ObjectPool;
 using UnityEngine;
-using UnityEngine.Pool;
 using System;
 using RobotAction.Gameplay.Enemy.Scriptables;
 using RobotAction.Gameplay.Sensors;
 
 namespace RobotAction.Gameplay.Enemy
 {
-    public abstract class EnemyBase : MonoBehaviour, IDamageable,IPoolable<EnemyBase>,ITargetable
+    public abstract class EnemyBase : MonoBehaviour, IDamageable,ITargetable
     {
         public event Action<EnemyBase> OnDied;
 
@@ -25,7 +23,6 @@ namespace RobotAction.Gameplay.Enemy
         protected Blackboard _blackboard;
 
         private Transform _thisTransform;
-        private IObjectPool<EnemyBase> _ownerPool;
         private StateMachine _stateMachine;
         private PatrolState _patrolState;
         private AttackState _attackState;
@@ -78,7 +75,6 @@ namespace RobotAction.Gameplay.Enemy
             if (_isDead) return;
 
             OnDied?.Invoke(this);
-            _ownerPool.Release(this);
             _isDead = true;
         }
 
@@ -96,22 +92,6 @@ namespace RobotAction.Gameplay.Enemy
                 _detectedColliders[i].TryGetComponent(out PlayerController player);
                 _blackboard.Target = player.transform;
             }
-        }
-
-        public virtual void OnCreated(IObjectPool<EnemyBase> ownerPool)
-        {
-            _ownerPool = ownerPool;
-        }
-
-        public virtual void OnGet()
-        {
-            _isDead = false;
-            CurrentHealth = _data.MaxHealth;
-        }
-
-        public virtual void OnReturn()
-        {
-            
         }
 
         public abstract void Attack();

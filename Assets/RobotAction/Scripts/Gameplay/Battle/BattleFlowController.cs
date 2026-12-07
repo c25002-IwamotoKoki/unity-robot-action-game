@@ -1,5 +1,4 @@
 using RobotAction.Core;
-using RobotAction.Gameplay.Enemy;
 using RobotAction.Gameplay.Enemy.Boss;
 using System;
 
@@ -21,7 +20,6 @@ namespace RobotAction.Gameplay.Battle
         public event Action OnBossDied;
 
         private readonly IPlayerStatus _playerStatus;
-        private readonly RandomAreaEnemyGenerator _randomAreaEnemyGenerator;
         private readonly BossController _bossController;
         private readonly int _requiredEnemyKillCount;
 
@@ -38,18 +36,15 @@ namespace RobotAction.Gameplay.Battle
         /// <param name="bossController"></param>
         public BattleFlowController(
             IPlayerStatus playerStatus,
-            RandomAreaEnemyGenerator enemyGenerator,
             BossController bossController,
             int requiredEnemyKillCount
         )
         {
             _playerStatus = playerStatus;
-            _randomAreaEnemyGenerator = enemyGenerator;
             _bossController = bossController;
             _requiredEnemyKillCount = requiredEnemyKillCount;
 
             _playerStatus.OnDied += HandlePlayerOnDied;
-            _randomAreaEnemyGenerator.OnEnemyDied += HandleEnemyDied;
             _bossController.OnDied += HandleBossDied;
 
             _bossController.gameObject.SetActive(false);
@@ -60,7 +55,6 @@ namespace RobotAction.Gameplay.Battle
         public void Dispose()
         {
             _playerStatus.OnDied -= HandlePlayerOnDied;
-            _randomAreaEnemyGenerator.OnEnemyDied -= HandleEnemyDied;
             _bossController.OnDied -= HandleBossDied;
         }
 
@@ -81,8 +75,6 @@ namespace RobotAction.Gameplay.Battle
             if(_currentDiedEnemyCount >= _requiredEnemyKillCount)
             {
                 OnEnemyTargetCleared?.Invoke();
-                _randomAreaEnemyGenerator.DespawnAllEnemy();
-                _randomAreaEnemyGenerator.gameObject.SetActive(false);
                 _bossController.gameObject.SetActive(true);
                 _currentPhase = BattlePhase.BossBattle;
             }

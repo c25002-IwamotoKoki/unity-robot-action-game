@@ -13,7 +13,7 @@ namespace RobotAction.Gameplay.Enemy
     {
         public event Action<EnemyBase> OnDied;
 
-        public Transform TargetTransform => transform;
+        public Transform TargetTransform => _thisTransform;
         public Vector3 HealthBarOffset => _data.HealthBarOffset;
         public float MaxHealth => _data.MaxHealth;
         public float CurrentHealth { get; private set; }
@@ -24,6 +24,7 @@ namespace RobotAction.Gameplay.Enemy
 
         protected Blackboard _blackboard;
 
+        private Transform _thisTransform;
         private IObjectPool<EnemyBase> _ownerPool;
         private StateMachine _stateMachine;
         private PatrolState _patrolState;
@@ -39,6 +40,7 @@ namespace RobotAction.Gameplay.Enemy
         protected virtual void Awake()
         {
             CurrentHealth = _data.MaxHealth;
+            _thisTransform = transform;
 
             _detectedColliders = new Collider[_searchData.MaxSearchCount];
 

@@ -14,6 +14,9 @@ namespace RobotAction.Gameplay.Enemy
         public event Action<EnemyBase> OnDied;
 
         public Transform Transform => transform;
+        public Vector3 HealthBarOffset => _data.HealthBarOffset;
+        public float MaxHealth => _data.MaxHealth;
+        public float CurrentHealth { get; private set; }
 
         [SerializeField] protected EnemyData _data;
 
@@ -22,7 +25,6 @@ namespace RobotAction.Gameplay.Enemy
         protected Blackboard _blackboard;
 
         private IObjectPool<EnemyBase> _ownerPool;
-        private float _currentHealth;
         private StateMachine _stateMachine;
         private PatrolState _patrolState;
         private AttackState _attackState;
@@ -36,7 +38,8 @@ namespace RobotAction.Gameplay.Enemy
 
         protected virtual void Awake()
         {
-            _currentHealth = _data.MaxHealth;
+            CurrentHealth = _data.MaxHealth;
+
             _detectedColliders = new Collider[_searchData.MaxSearchCount];
 
             _blackboard = new Blackboard
@@ -60,9 +63,9 @@ namespace RobotAction.Gameplay.Enemy
 
         public void GetDamage(float damage)
         {
-            _currentHealth -= damage;
+            CurrentHealth -= damage;
 
-            if(_currentHealth <= 0 && !_isDead)
+            if(CurrentHealth <= 0 && !_isDead)
             {
                 Died();
             }
@@ -101,7 +104,7 @@ namespace RobotAction.Gameplay.Enemy
         public virtual void OnGet()
         {
             _isDead = false;
-            _currentHealth = _data.MaxHealth;
+            CurrentHealth = _data.MaxHealth;
         }
 
         public virtual void OnReturn()

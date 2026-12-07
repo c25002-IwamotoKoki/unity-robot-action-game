@@ -13,6 +13,22 @@ namespace RobotAction.Gameplay.Sensors
             ? _targetBuffer.CurrentTarget.position
             : Vector3.zero;
 
+        public Vector3 TargetHealthBarOffset => 
+            _targetBuffer.HasTarget
+            ? _targetBuffer.CurrentTargetable.HealthBarOffset
+            : Vector3.zero;
+
+        public float TargetNormalizedHealth
+        {
+            get
+            {
+                //fillAmount‚Åg‚¦‚é’l‚ğ•Ô‚·‚½‚ß‚ÌƒQƒbƒ^[
+                var target = _targetBuffer.CurrentTargetable;
+                if (target == null || target.MaxHealth <= 0f) return 0f;
+                return Mathf.Clamp01(target.CurrentHealth / target.MaxHealth);
+            }
+        }
+
         public bool HasLockOnTarget => _targetBuffer.CurrentTarget != null;
         public bool IsActive { get; private set; }
 
@@ -20,7 +36,7 @@ namespace RobotAction.Gameplay.Sensors
         private readonly AutoLockSensorData _data;
         private readonly TargetBuffer _targetBuffer;
         private readonly Collider[] _detectedColliders;
-        private readonly List<Transform> _detectedTargets;
+        private readonly List<ITargetable> _detectedTargets;
 
         private float _searchCoolTimer;
 
@@ -30,7 +46,7 @@ namespace RobotAction.Gameplay.Sensors
             _data = data;
             _targetBuffer = buffer;
             _detectedColliders = new Collider[_data.MaxSearch];
-            _detectedTargets = new List<Transform>(_data.MaxSearch);
+            _detectedTargets = new List<ITargetable>(_data.MaxSearch);
         }
 
         public void Tick(float deltaTime, Vector3 searchOrigin)
@@ -51,9 +67,15 @@ namespace RobotAction.Gameplay.Sensors
             //Å‚à‹ß‚¢“G‚ğ©“®‚ÅƒƒbƒNƒIƒ“‚·‚é
             if (currentTarget == null || !_targetBuffer.Contains(currentTarget))
             {
-                _targetBuffer.CurrentTarget = _targetBuffer.HasTarget
-                    ? _targetBuffer.GetByIndex(0)
-                    : null;
+                if(_targetBuffer.HasTarget)
+                {
+                    _targetBuffer.SetCurrentTargetByIndex(0);
+                }
+                else
+                {
+                    _targetBuffer.ClearCurrentTarget();
+                    //”O‚Ì‚½‚ß0œZ–h~‚ÅMax‚É1f‚ğ‘ã“ü
+                }
             }
         }
 
@@ -87,7 +109,7 @@ namespace RobotAction.Gameplay.Sensors
 
                 if (_detectedColliders[i].TryGetComponent(out ITargetable Target))
                 {
-                    _detectedTargets.Add(Target.Transform);
+                    _detectedTargets.Add(Target);
                 }
             }
 
@@ -102,13 +124,13 @@ namespace RobotAction.Gameplay.Sensors
             {
                 for (int j = i + 1; j < _detectedTargets.Count; j++)
                 {
-                    float sqrDistanceI = (_detectedTargets[i].position - _owner.position).sqrMagnitude;
-                    float sqrDistanceJ = (_detectedTargets[j].position - _owner.position).sqrMagnitude;
+                    float sqrDistanceI = (_detectedTargets[i].Transform.position - _owner.position).sqrMagnitude;
+                    float sqrDistanceJ = (_detectedTargets[j].Transform.position - _owner.position).sqrMagnitude;
 
                     //Œã‚ë‘¤‚Ì“Gj‚ª‘O‘¤‚Ì“Gi‚æ‚è‚à‹ß‚¢ˆÊ’u‚É‚¢‚é‚È‚çƒXƒƒbƒv
                     if (sqrDistanceJ < sqrDistanceI)
                     {
-                        Transform temp = _detectedTargets[i];
+                        var temp = _detectedTargets[i];
                         _detectedTargets[i] = _detectedTargets[j];
                         _detectedTargets[j] = temp;
                     }

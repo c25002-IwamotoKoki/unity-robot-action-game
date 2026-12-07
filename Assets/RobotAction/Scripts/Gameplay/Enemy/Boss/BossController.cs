@@ -9,7 +9,11 @@ namespace RobotAction.Gameplay.Enemy.Boss
     public sealed class BossController : MonoBehaviour, IDamageable, ITargetable
     {
         public event Action OnDied;
+
         public Transform Transform => transform;
+        public Vector3 HealthBarOffset => _data.HealthBarOffset;
+        public float MaxHealth => _data.MaxHealth;
+        public float CurrentHealth { get; private set; }
 
         //ボスがプレイヤーを見失うなどは考えていないためそのままつかんでおきます
         [SerializeField] private Transform _player;
@@ -19,7 +23,6 @@ namespace RobotAction.Gameplay.Enemy.Boss
         private BossBrain _brain;
         private Rigidbody _rididbody;
         private IDamageable _playerDamageable;
-        private float _currentHealth;
         private bool _isDead;
 
         private void Awake()
@@ -30,7 +33,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             }
 
             TryGetComponent(out _rididbody);
-            _currentHealth = _data.MaxHealth;
+            CurrentHealth = _data.MaxHealth;
         }
 
         private void Start()
@@ -47,9 +50,9 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
         public void GetDamage(float damage)
         {
-            _currentHealth -= damage;
+            CurrentHealth -= damage;
 
-            if(_currentHealth <= 0)
+            if(CurrentHealth <= 0)
             {
                 OnDied?.Invoke();
                 _isDead = true;

@@ -30,19 +30,19 @@ namespace RobotAction.Gameplay.Sensors
             for(int i = 0; i < targets.Count; i++)
             {
                 _detectedTarget.Add(targets[i]);
-                _targetSet.Add(targets[i].Transform);
+                _targetSet.Add(targets[i].TargetTransform);
             }       
         }
 
         public Transform GetByIndex(int index)
         {
-            return _detectedTarget[index].Transform;
+            return _detectedTarget[index].TargetTransform;
         }
 
         public void SetCurrentTargetByIndex(int index)
         {
             CurrentTargetable = _detectedTarget[index];
-            CurrentTarget = CurrentTargetable.Transform;
+            CurrentTarget = CurrentTargetable.TargetTransform;
         }
 
         public void ClearCurrentTarget()

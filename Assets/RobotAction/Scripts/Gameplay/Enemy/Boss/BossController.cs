@@ -10,7 +10,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
     {
         public event Action OnDied;
 
-        public Transform Transform => transform;
+        public Transform TargetTransform => _thisTransform;
         public Vector3 HealthBarOffset => _data.HealthBarOffset;
         public float MaxHealth => _data.MaxHealth;
         public float CurrentHealth { get; private set; }
@@ -20,6 +20,8 @@ namespace RobotAction.Gameplay.Enemy.Boss
         [SerializeField] private Collider _hitBox;
         [SerializeField] private BossData _data;
 
+        //UI側などから頻繁にアクセスされるため複数回のC++層へのアクセスを防ぐためキャッシュ
+        private Transform _thisTransform;
         private BossBrain _brain;
         private Rigidbody _rididbody;
         private IDamageable _playerDamageable;
@@ -34,6 +36,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
             TryGetComponent(out _rididbody);
             CurrentHealth = _data.MaxHealth;
+            _thisTransform = transform;
         }
 
         private void Start()

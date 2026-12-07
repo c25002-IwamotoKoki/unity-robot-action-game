@@ -124,8 +124,8 @@ namespace RobotAction.Gameplay.Sensors
             {
                 for (int j = i + 1; j < _detectedTargets.Count; j++)
                 {
-                    float sqrDistanceI = (_detectedTargets[i].Transform.position - _owner.position).sqrMagnitude;
-                    float sqrDistanceJ = (_detectedTargets[j].Transform.position - _owner.position).sqrMagnitude;
+                    float sqrDistanceI = (_detectedTargets[i].TargetTransform.position - _owner.position).sqrMagnitude;
+                    float sqrDistanceJ = (_detectedTargets[j].TargetTransform.position - _owner.position).sqrMagnitude;
 
                     //後ろ側の敵jが前側の敵iよりも近い位置にいるならスワップ
                     if (sqrDistanceJ < sqrDistanceI)

@@ -10,7 +10,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
     {
         public event Action OnDied;
 
-        public Transform Transform => transform;
+        public Transform TargetTransform => transform;
         public Vector3 HealthBarOffset => _data.HealthBarOffset;
         public float MaxHealth => _data.MaxHealth;
         public float CurrentHealth { get; private set; }

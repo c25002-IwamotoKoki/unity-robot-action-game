@@ -61,7 +61,7 @@ namespace RobotAction.Gameplay.Enemy
             _stateMachine.PeriodicTick(Time.deltaTime);
         }
 
-        public void GetDamage(float damage)
+        public virtual void GetDamage(float damage)
         {
             CurrentHealth -= damage;
 

@@ -2,6 +2,7 @@ using RobotAction.Gameplay.Combat;
 using RobotAction.Gameplay.Enemy.Scriptables;
 using RobotAction.Gameplay.Parts.Weapons;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
+using RobotAction.Gameplay.Player;
 using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy
@@ -22,6 +23,7 @@ namespace RobotAction.Gameplay.Enemy
         private float _rushRateTimer;
         private bool _canRush;
         private bool _isWeaponAttack = true;
+        private bool _isForceDetectedPlayer;
 
         protected override void Awake()
         {
@@ -64,6 +66,16 @@ namespace RobotAction.Gameplay.Enemy
             }
 
             base.Update();
+        }
+
+        public override void GetDamage(float damage)
+        {
+            base.GetDamage(damage);
+
+            if (CurrentHealth <= 0) return;
+
+            if (_isForceDetectedPlayer) return;
+            _isForceDetectedPlayer = TryForceDetectPlayer();
         }
 
         /// <summary>
@@ -141,6 +153,33 @@ namespace RobotAction.Gameplay.Enemy
             _isWeaponAttack = false;
 
             base.Died();
+        }
+
+        /// <summary>
+        /// ダメージを食らった際に何もせず攻撃を食らい続ける動作を防止するための強制発見処理
+        /// </summary>
+        private bool TryForceDetectPlayer()
+        {
+            //強制発見であるため半径調整のための変数は不要と判断し直接値を埋め込む
+            int hitCount = Physics.OverlapSphereNonAlloc(
+                transform.position,
+                radius:1000f,
+                _hitColliders,
+                _data.AttackTargetLayer
+            );
+
+            if (hitCount <= 0) return false;
+
+            for(int i = 0; i < hitCount; i++)
+            {
+                if (_hitColliders[i].TryGetComponent(out PlayerController player))
+                {
+                    _blackboard.Target = player.transform;
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

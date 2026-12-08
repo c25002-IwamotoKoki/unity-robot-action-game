@@ -1527,15 +1527,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 2053530641}
   _leftWeaponHandler: {fileID: 1344314992}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -1747,15 +1743,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 974378496}
   _leftWeaponHandler: {fileID: 1867007120}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -1915,15 +1907,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 593414669}
   _leftWeaponHandler: {fileID: 1479706512}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -2135,15 +2123,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 295518548}
   _leftWeaponHandler: {fileID: 1331045788}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3206,15 +3190,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1233539216}
   _leftWeaponHandler: {fileID: 222806380}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3426,15 +3406,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 39298689}
   _leftWeaponHandler: {fileID: 1264117001}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3901,15 +3877,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 152178104}
   _leftWeaponHandler: {fileID: 910762336}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4121,15 +4093,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1892373755}
   _leftWeaponHandler: {fileID: 187852595}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4574,15 +4542,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1488705539}
   _leftWeaponHandler: {fileID: 1788673833}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5667,15 +5631,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 599839084}
   _leftWeaponHandler: {fileID: 983962679}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5835,15 +5795,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 708563266}
   _leftWeaponHandler: {fileID: 237193569}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -6188,15 +6144,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1055560476}
   _leftWeaponHandler: {fileID: 1244654288}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -6356,15 +6308,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1055870283}
   _leftWeaponHandler: {fileID: 1417111200}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -7221,15 +7169,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1768652764}
   _leftWeaponHandler: {fileID: 999623980}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -7389,15 +7333,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 1205020892}
   _leftWeaponHandler: {fileID: 1093569328}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -65228,15 +65168,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f9dc3abda6894d47a96c7d757cb6667, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Enemy.DefaultEnemy
-  _data: {fileID: 11400000, guid: 526e780c121e0cb4f97303b6c5314088, type: 2}
   _searchData: {fileID: 11400000, guid: b9a40684ffd07a649bdda923e2548055, type: 2}
+  _data: {fileID: 11400000, guid: 9edbe6e1cead74d4689ad424f25143f5, type: 2}
   _rightWeaponHandler: {fileID: 3249821462681682089}
   _leftWeaponHandler: {fileID: 7920521746011743894}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushAttackSpeed: 50
-  _rushAttackRange: 5
-  _maxRushHitCount: 1
-  _rushRate: 2
   _rushHitLayer:
     serializedVersion: 2
     m_Bits: 128

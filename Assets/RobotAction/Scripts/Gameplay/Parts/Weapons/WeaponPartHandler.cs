@@ -14,6 +14,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         public int RemainingUseCount => CurrentPart?.RemainingUseCount ?? default;
         public int MaxUseCount => CurrentPart?.MaxUseCount ?? default;
+        public float AttackRange => CurrentPart?.AttackRange ?? default;
 
         [SerializeField] private float _weaponSarchRange;
         [SerializeField, Min(1)] private int _maxWeaponSarch;

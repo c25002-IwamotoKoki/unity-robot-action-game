@@ -33,16 +33,23 @@ namespace RobotAction.Gameplay.Enemy
             base.Awake();
         }
 
-        private void OnEnable()
-        {
-            _rightWeaponHandler.OnWeaponEquipped += HandleWeaponEquipped;
-            _leftWeaponHandler.OnWeaponEquipped += HandleWeaponEquipped;
-        }
-
         private void Start()
         {
             EquipRandomCatalogWeapon(_rightWeaponHandler);
             EquipRandomCatalogWeapon(_leftWeaponHandler);
+
+            float rightAttackRange = _rightWeaponHandler.AttackRange;
+            float leftAttackRange = _leftWeaponHandler.AttackRange;
+
+            //‚Ç‚¿‚ç‚Ì•Ší‚Å‚àUŒ‚‚Å‚«‚éó‹µ‚ğ‚Â‚­‚é‚½‚ßUŒ‚”ÍˆÍ‚ª¬‚³‚¢‚Ù‚¤‚ğƒZƒbƒg‚·‚é
+            if(rightAttackRange <= leftAttackRange)
+            {
+                _blackboard.AttackRange = rightAttackRange;
+            }
+            else
+            {
+                _blackboard.AttackRange = leftAttackRange;
+            }
         }
 
         protected override void Update()
@@ -59,12 +66,6 @@ namespace RobotAction.Gameplay.Enemy
             }
 
             base.Update();
-        }
-
-        private void OnDisable()
-        {
-            _rightWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
-            _leftWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
         }
 
         /// <summary>
@@ -93,6 +94,13 @@ namespace RobotAction.Gameplay.Enemy
 
                 _rightWeaponHandler.Attack();
                 _leftWeaponHandler.Attack();
+
+                if(_rightWeaponHandler.RemainingUseCount <= 0 && _leftWeaponHandler.RemainingUseCount <= 0)
+                {
+                    _rightWeaponHandler.Unequip();
+                    _leftWeaponHandler.Unequip();
+                    _isWeaponAttack = false;
+                }
             }
             else
             {
@@ -135,11 +143,6 @@ namespace RobotAction.Gameplay.Enemy
             _isWeaponAttack = false;
 
             base.Died();
-        }
-
-        private void HandleWeaponEquipped(IWeaponPart weapon)
-        {
-            _blackboard.AttackRange = weapon.AttackRange;
         }
     }
 }

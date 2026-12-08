@@ -1,5 +1,5 @@
 using RobotAction.Gameplay.Combat;
-using RobotAction.Gameplay.Parts;
+using RobotAction.Gameplay.Enemy.Scriptables;
 using RobotAction.Gameplay.Parts.Weapons;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
 using UnityEngine;
@@ -10,14 +10,12 @@ namespace RobotAction.Gameplay.Enemy
     [RequireComponent(typeof(Collider))]
     public class DefaultEnemy : EnemyBase
     {
+        [SerializeField] private DefaultEnemyData _data;
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
         [SerializeField] private WeaponPartCatalog _weaponPartCatalog;
-        [SerializeField] private float _rushAttackSpeed;
-        [SerializeField] private float _rushAttackRange;
-        [SerializeField] private int _maxRushHitCount;
-        [SerializeField] private float _rushRate;
-        [SerializeField] private LayerMask _rushHitLayer;
+
+        protected override EnemyData BaseData => _data;
 
         private Rigidbody _rigidbody;
         private Collider[] _hitColliders;
@@ -27,7 +25,7 @@ namespace RobotAction.Gameplay.Enemy
 
         protected override void Awake()
         {
-            _hitColliders = new Collider[_maxRushHitCount];
+            _hitColliders = new Collider[_data.MaxRashHitCount];
 
             TryGetComponent(out _rigidbody);
             base.Awake();
@@ -58,7 +56,7 @@ namespace RobotAction.Gameplay.Enemy
             {
                 _rushRateTimer += Time.deltaTime;
 
-                if (_rushRateTimer >= _rushRate)
+                if (_rushRateTimer >= _data.RushRate)
                 {
                     _rushRateTimer = 0;
                     _canRush = true;
@@ -113,20 +111,20 @@ namespace RobotAction.Gameplay.Enemy
             if (!_canRush) return;
 
             Vector3 direction = (_blackboard.Target.position - transform.position).normalized;
-            _rigidbody.AddForce(direction * _rushAttackSpeed, ForceMode.Impulse);
+            _rigidbody.AddForce(direction * _data.RushAttackSpeed, ForceMode.Impulse);
 
             int hitCount = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                _rushAttackRange,
+                _data.RushAttackRange,
                 _hitColliders,
-                _rushHitLayer
+                _data.RushHitLayer
             );
 
             for(int i = 0; i < hitCount; i++)
             {
                 if (_hitColliders[i].TryGetComponent(out IDamageable damageable))
                 {
-                    damageable.GetDamage(_data.BaseAttackPower);
+                    damageable.GetDamage(BaseData.BaseAttackPower);
                 }
             }
 
@@ -139,7 +137,7 @@ namespace RobotAction.Gameplay.Enemy
             _leftWeaponHandler.Unequip();
 
             //•Ší‚ð—Ž‚Æ‚µRushAttack‚ÉØ‚è‘Ö‚¦‚é‚½‚ß_rushAttackRange‚ð‘ã“ü
-            _blackboard.AttackRange = _rushAttackRange;
+            _blackboard.AttackRange = _data.RushAttackRange;
             _isWeaponAttack = false;
 
             base.Died();

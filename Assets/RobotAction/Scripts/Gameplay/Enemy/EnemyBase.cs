@@ -12,11 +12,11 @@ namespace RobotAction.Gameplay.Enemy
         public event Action<EnemyBase> OnDied;
 
         public Transform TargetTransform => _thisTransform;
-        public Vector3 HealthBarOffset => _data.HealthBarOffset;
-        public float MaxHealth => _data.MaxHealth;
+        public Vector3 HealthBarOffset => BaseData.HealthBarOffset;
+        public float MaxHealth => BaseData.MaxHealth;
         public float CurrentHealth { get; private set; }
 
-        [SerializeField] protected EnemyData _data;
+        protected abstract EnemyData BaseData { get; }
 
         [SerializeField] private EnemySearchData _searchData;
 
@@ -37,14 +37,14 @@ namespace RobotAction.Gameplay.Enemy
 
         protected virtual void Awake()
         {
-            CurrentHealth = _data.MaxHealth;
+            CurrentHealth = BaseData.MaxHealth;
             _thisTransform = transform;
 
             _detectedColliders = new Collider[_searchData.MaxSearchCount];
 
             _blackboard = new Blackboard
             {
-                PeriodicTickInterval = _data.PeriodicTickInterval,
+                PeriodicTickInterval = BaseData.PeriodicTickInterval,
             };
 
             _stateMachine = new StateMachine(this, _blackboard);
@@ -110,12 +110,12 @@ namespace RobotAction.Gameplay.Enemy
 
             transform.rotation = Quaternion.Slerp(transform.rotation,
                                                   lookRotate,
-                                                  _data.RotateSpeed * Time.deltaTime);
+                                                  BaseData.RotateSpeed * Time.deltaTime);
         }
 
         public void Move(Vector3 direction)
         {
-            transform.position += direction * _data.MoveSpeed * Time.deltaTime;
+            transform.position += direction * BaseData.MoveSpeed * Time.deltaTime;
         }
 
         public void SetOwnerManager(EnemyManager ownerManager)

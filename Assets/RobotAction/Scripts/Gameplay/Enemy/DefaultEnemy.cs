@@ -15,7 +15,7 @@ namespace RobotAction.Gameplay.Enemy
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
         [SerializeField] private WeaponPartCatalog _weaponPartCatalog;
 
-        protected override EnemyData BaseData => _data;
+        protected override EnemyBaseData BaseData => _data;
 
         private Rigidbody _rigidbody;
         private Collider[] _hitColliders;

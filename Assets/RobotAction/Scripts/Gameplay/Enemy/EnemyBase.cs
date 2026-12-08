@@ -16,7 +16,7 @@ namespace RobotAction.Gameplay.Enemy
         public float MaxHealth => BaseData.MaxHealth;
         public float CurrentHealth { get; private set; }
 
-        protected abstract EnemyData BaseData { get; }
+        protected abstract EnemyBaseData BaseData { get; }
 
         [SerializeField] private EnemySearchData _searchData;
 

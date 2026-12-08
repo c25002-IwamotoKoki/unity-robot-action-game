@@ -3,7 +3,7 @@ using UnityEngine;
 namespace RobotAction.Gameplay.Enemy.Scriptables
 {
     [CreateAssetMenu(fileName = "DefaultEnemyData", menuName = "Enemy/DefaultData")]
-    public class DefaultEnemyData : EnemyData
+    public class DefaultEnemyData : EnemyBaseData
     {
         [SerializeField] private float _rushAttackSpeed;
         [SerializeField] private float _rushAttackRange;

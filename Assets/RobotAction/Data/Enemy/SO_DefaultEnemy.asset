@@ -23,6 +23,6 @@ MonoBehaviour:
   _rushAttackRange: 20
   _maxRushHitCount: 3
   _rushRate: 2
-  _rushHitLayer:
+  _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128

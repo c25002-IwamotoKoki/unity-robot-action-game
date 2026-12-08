@@ -117,7 +117,7 @@ namespace RobotAction.Gameplay.Enemy
                 transform.position,
                 _data.RushAttackRange,
                 _hitColliders,
-                _data.RushHitLayer
+                _data.AttackTargetLayer
             );
 
             for(int i = 0; i < hitCount; i++)

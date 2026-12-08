@@ -1,5 +1,4 @@
 using RobotAction.Core.Scene;
-using RobotAction.Gameplay.Enemy;
 using RobotAction.Gameplay.Player;
 using RobotAction.UI.Player;
 using RobotAction.UI.Game;
@@ -10,6 +9,7 @@ using UnityEngine.SceneManagement;
 using RobotAction.Gameplay.Battle;
 using RobotAction.Gameplay.Enemy.Boss;
 using RobotAction.Infrastructure;
+using RobotAction.Gameplay.Enemy;
 
 namespace RobotAction.Root.Battle
 {
@@ -17,12 +17,12 @@ namespace RobotAction.Root.Battle
     {
         [SerializeField] private PlayerController _player;
         [SerializeField] private PlayerStatusHudView _playerStatusHudView;
-        [SerializeField] private RandomAreaEnemyGenerator _randomAreaEnemyGenerator;
         [SerializeField] private GameHudView _gameHudView;
         [SerializeField] private LockOnHudView _lockOnHudView;
         [SerializeField] private BossController _bossController;
         [SerializeField] private InputActionReference _submitAction;
-        [SerializeField] private AudioManager _audioManager; 
+        [SerializeField] private AudioManager _audioManager;
+        [SerializeField] private EnemyManager _enemyManager;
         [SerializeField] private int _requiredKillCount;
         [SerializeField] private int _frameRate = 60;
 
@@ -50,7 +50,6 @@ namespace RobotAction.Root.Battle
 
             _batteFlowController = new BattleFlowController(
                 playerStatus: _player,
-                _randomAreaEnemyGenerator,
                 _bossController,
                 _requiredKillCount
             );
@@ -60,7 +59,9 @@ namespace RobotAction.Root.Battle
             _batteFlowController.OnBossDied += GameClearProcess;
 
             _lockOnHudView.Initialized(_player.AutoLockSensor);
-            _gameHudView.SetKiilCount(_requiredKillCount,_batteFlowController.CurrentDiedEnemyCount);      
+            _gameHudView.SetKiilCount(_requiredKillCount,_batteFlowController.CurrentDiedEnemyCount);
+
+            _enemyManager.Initialize(_batteFlowController);
         }
 
         private void OnDisable()

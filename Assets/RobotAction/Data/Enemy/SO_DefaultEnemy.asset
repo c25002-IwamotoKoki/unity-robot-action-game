@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 69afafb3c8b89614eba64ec984e31a11, type: 3}
-  m_Name: DefaultEnemy
-  m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Scriptables.EnemyData
+  m_Script: {fileID: 11500000, guid: b068787dbfb920645b74706a2b9c0614, type: 3}
+  m_Name: SO_DefaultEnemy
+  m_EditorClassIdentifier: Gameplay::RobotAction.Gameplay.Enemy.Scriptables.DefaultEnemyData
   _name: DefaultEnemy
   _maxHealth: 1000
   _baseAttackPower: 500
@@ -19,3 +19,10 @@ MonoBehaviour:
   _rotateSpeed: 5
   _periodicTickInterval: 0.5
   _healthBarOffset: {x: 0, y: 6, z: 0}
+  _rushAttackSpeed: 10
+  _rushAttackRange: 20
+  _maxRushHitCount: 3
+  _rushRate: 2
+  _attackTargetLayer:
+    serializedVersion: 2
+    m_Bits: 128

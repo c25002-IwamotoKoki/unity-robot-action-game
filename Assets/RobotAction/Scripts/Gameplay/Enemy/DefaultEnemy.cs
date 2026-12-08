@@ -1,9 +1,9 @@
 using RobotAction.Gameplay.Combat;
-using RobotAction.Gameplay.Parts;
+using RobotAction.Gameplay.Enemy.Scriptables;
 using RobotAction.Gameplay.Parts.Weapons;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
+using RobotAction.Gameplay.Player;
 using UnityEngine;
-using UnityEngine.Pool;
 
 namespace RobotAction.Gameplay.Enemy
 {
@@ -11,33 +11,45 @@ namespace RobotAction.Gameplay.Enemy
     [RequireComponent(typeof(Collider))]
     public class DefaultEnemy : EnemyBase
     {
+        [SerializeField] private DefaultEnemyData _data;
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
         [SerializeField] private WeaponPartCatalog _weaponPartCatalog;
-        [SerializeField] private float _rushAttackSpeed;
-        [SerializeField] private float _rushAttackRange;
-        [SerializeField] private int _maxRushHitCount;
-        [SerializeField] private float _rushRate;
-        [SerializeField] private LayerMask _rushHitLayer;
+
+        protected override EnemyBaseData BaseData => _data;
 
         private Rigidbody _rigidbody;
         private Collider[] _hitColliders;
         private float _rushRateTimer;
         private bool _canRush;
         private bool _isWeaponAttack = true;
+        private bool _isForceDetectedPlayer;
 
         protected override void Awake()
         {
-            _hitColliders = new Collider[_maxRushHitCount];
+            _hitColliders = new Collider[_data.MaxRashHitCount];
 
             TryGetComponent(out _rigidbody);
             base.Awake();
         }
 
-        private void OnEnable()
+        private void Start()
         {
-            _rightWeaponHandler.OnWeaponEquipped += HandleWeaponEquipped;
-            _leftWeaponHandler.OnWeaponEquipped += HandleWeaponEquipped;
+            EquipRandomCatalogWeapon(_rightWeaponHandler);
+            EquipRandomCatalogWeapon(_leftWeaponHandler);
+
+            float rightAttackRange = _rightWeaponHandler.AttackRange;
+            float leftAttackRange = _leftWeaponHandler.AttackRange;
+
+            //どちらの武器でも攻撃できる状況をつくるため攻撃範囲が小さいほうをセットする
+            if(rightAttackRange <= leftAttackRange)
+            {
+                _blackboard.AttackRange = rightAttackRange;
+            }
+            else
+            {
+                _blackboard.AttackRange = leftAttackRange;
+            }
         }
 
         protected override void Update()
@@ -46,7 +58,7 @@ namespace RobotAction.Gameplay.Enemy
             {
                 _rushRateTimer += Time.deltaTime;
 
-                if (_rushRateTimer >= _rushRate)
+                if (_rushRateTimer >= _data.RushRate)
                 {
                     _rushRateTimer = 0;
                     _canRush = true;
@@ -56,18 +68,14 @@ namespace RobotAction.Gameplay.Enemy
             base.Update();
         }
 
-        private void OnDisable()
+        public override void GetDamage(float damage)
         {
-            _rightWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
-            _leftWeaponHandler.OnWeaponEquipped -= HandleWeaponEquipped;
-        }
+            base.GetDamage(damage);
 
-        public override void OnCreated(IObjectPool<EnemyBase> ownerPool)
-        {
-            base.OnCreated(ownerPool);
+            if (CurrentHealth <= 0) return;
 
-            EquipRandomCatalogWeapon(_rightWeaponHandler);
-            EquipRandomCatalogWeapon(_leftWeaponHandler);
+            if (_isForceDetectedPlayer) return;
+            _isForceDetectedPlayer = TryForceDetectPlayer();
         }
 
         /// <summary>
@@ -96,6 +104,13 @@ namespace RobotAction.Gameplay.Enemy
 
                 _rightWeaponHandler.Attack();
                 _leftWeaponHandler.Attack();
+
+                if(_rightWeaponHandler.RemainingUseCount <= 0 && _leftWeaponHandler.RemainingUseCount <= 0)
+                {
+                    _rightWeaponHandler.Unequip();
+                    _leftWeaponHandler.Unequip();
+                    _isWeaponAttack = false;
+                }
             }
             else
             {
@@ -108,31 +123,24 @@ namespace RobotAction.Gameplay.Enemy
             if (!_canRush) return;
 
             Vector3 direction = (_blackboard.Target.position - transform.position).normalized;
-            _rigidbody.AddForce(direction * _rushAttackSpeed, ForceMode.Impulse);
+            _rigidbody.AddForce(direction * _data.RushAttackSpeed, ForceMode.Impulse);
 
             int hitCount = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                _rushAttackRange,
+                _data.RushAttackRange,
                 _hitColliders,
-                _rushHitLayer
+                _data.AttackTargetLayer
             );
 
             for(int i = 0; i < hitCount; i++)
             {
                 if (_hitColliders[i].TryGetComponent(out IDamageable damageable))
                 {
-                    damageable.GetDamage(_data.BaseAttackPower);
+                    damageable.GetDamage(BaseData.BaseAttackPower);
                 }
             }
 
             _canRush = false;
-        }
-
-        public override void OnGet()
-        {
-            base.OnGet();
-            _rushRateTimer = 0;
-            _canRush = true;
         }
 
         protected override void Died()
@@ -141,15 +149,37 @@ namespace RobotAction.Gameplay.Enemy
             _leftWeaponHandler.Unequip();
 
             //武器を落としRushAttackに切り替えるため_rushAttackRangeを代入
-            _blackboard.AttackRange = _rushAttackRange;
+            _blackboard.AttackRange = _data.RushAttackRange;
             _isWeaponAttack = false;
 
             base.Died();
         }
 
-        private void HandleWeaponEquipped(IWeaponPart weapon)
+        /// <summary>
+        /// ダメージを食らった際に何もせず攻撃を食らい続ける動作を防止するための強制発見処理
+        /// </summary>
+        private bool TryForceDetectPlayer()
         {
-            _blackboard.AttackRange = weapon.AttackRange;
+            //強制発見であるため半径調整のための変数は不要と判断し直接値を埋め込む
+            int hitCount = Physics.OverlapSphereNonAlloc(
+                transform.position,
+                radius:1000f,
+                _hitColliders,
+                _data.AttackTargetLayer
+            );
+
+            if (hitCount <= 0) return false;
+
+            for(int i = 0; i < hitCount; i++)
+            {
+                if (_hitColliders[i].TryGetComponent(out PlayerController player))
+                {
+                    _blackboard.Target = player.transform;
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

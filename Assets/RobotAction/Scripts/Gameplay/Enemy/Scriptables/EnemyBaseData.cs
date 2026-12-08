@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace RobotAction.Gameplay.Enemy.Scriptables
 {
-    [CreateAssetMenu(fileName = "EnemyData", menuName = "Enemy/EnemyData")]
-    public class EnemyData : ScriptableObject
+    public abstract class EnemyBaseData : ScriptableObject
     {
         [SerializeField] private string _name;
         [SerializeField] private float _maxHealth;

@@ -1,31 +1,29 @@
 using RobotAction.Gameplay.Combat;
 using RobotAction.Gameplay.Player;
-using RobotAction.Gameplay.ObjectPool;
 using UnityEngine;
-using UnityEngine.Pool;
 using System;
 using RobotAction.Gameplay.Enemy.Scriptables;
 using RobotAction.Gameplay.Sensors;
 
 namespace RobotAction.Gameplay.Enemy
 {
-    public abstract class EnemyBase : MonoBehaviour, IDamageable,IPoolable<EnemyBase>,ITargetable
+    public abstract class EnemyBase : MonoBehaviour, IDamageable,ITargetable
     {
         public event Action<EnemyBase> OnDied;
 
         public Transform TargetTransform => _thisTransform;
-        public Vector3 HealthBarOffset => _data.HealthBarOffset;
-        public float MaxHealth => _data.MaxHealth;
+        public Vector3 HealthBarOffset => BaseData.HealthBarOffset;
+        public float MaxHealth => BaseData.MaxHealth;
         public float CurrentHealth { get; private set; }
 
-        [SerializeField] protected EnemyData _data;
+        protected abstract EnemyBaseData BaseData { get; }
 
         [SerializeField] private EnemySearchData _searchData;
 
         protected Blackboard _blackboard;
 
+        private EnemyManager _ownerManager;
         private Transform _thisTransform;
-        private IObjectPool<EnemyBase> _ownerPool;
         private StateMachine _stateMachine;
         private PatrolState _patrolState;
         private AttackState _attackState;
@@ -39,14 +37,14 @@ namespace RobotAction.Gameplay.Enemy
 
         protected virtual void Awake()
         {
-            CurrentHealth = _data.MaxHealth;
+            CurrentHealth = BaseData.MaxHealth;
             _thisTransform = transform;
 
             _detectedColliders = new Collider[_searchData.MaxSearchCount];
 
             _blackboard = new Blackboard
             {
-                PeriodicTickInterval = _data.PeriodicTickInterval,
+                PeriodicTickInterval = BaseData.PeriodicTickInterval,
             };
 
             _stateMachine = new StateMachine(this, _blackboard);
@@ -63,7 +61,7 @@ namespace RobotAction.Gameplay.Enemy
             _stateMachine.PeriodicTick(Time.deltaTime);
         }
 
-        public void GetDamage(float damage)
+        public virtual void GetDamage(float damage)
         {
             CurrentHealth -= damage;
 
@@ -78,8 +76,9 @@ namespace RobotAction.Gameplay.Enemy
             if (_isDead) return;
 
             OnDied?.Invoke(this);
-            _ownerPool.Release(this);
             _isDead = true;
+            if (_ownerManager != null) _ownerManager.OnEnemyDied();
+            gameObject.SetActive(false);
         }
 
         public void SearchNearlyTarget()
@@ -98,22 +97,6 @@ namespace RobotAction.Gameplay.Enemy
             }
         }
 
-        public virtual void OnCreated(IObjectPool<EnemyBase> ownerPool)
-        {
-            _ownerPool = ownerPool;
-        }
-
-        public virtual void OnGet()
-        {
-            _isDead = false;
-            CurrentHealth = _data.MaxHealth;
-        }
-
-        public virtual void OnReturn()
-        {
-            
-        }
-
         public abstract void Attack();
 
         public void RotateTowards(Vector3 direction)
@@ -127,12 +110,17 @@ namespace RobotAction.Gameplay.Enemy
 
             transform.rotation = Quaternion.Slerp(transform.rotation,
                                                   lookRotate,
-                                                  _data.RotateSpeed * Time.deltaTime);
+                                                  BaseData.RotateSpeed * Time.deltaTime);
         }
 
         public void Move(Vector3 direction)
         {
-            transform.position += direction * _data.MoveSpeed * Time.deltaTime;
+            transform.position += direction * BaseData.MoveSpeed * Time.deltaTime;
+        }
+
+        public void SetOwnerManager(EnemyManager ownerManager)
+        {
+            _ownerManager = ownerManager;
         }
     }
 }

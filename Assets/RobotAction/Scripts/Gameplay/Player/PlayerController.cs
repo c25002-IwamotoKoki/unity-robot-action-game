@@ -135,10 +135,11 @@ namespace RobotAction.Gameplay.Player
         private void LateUpdate()
         {
             Vector2 rawInput = _inputReader.MoveDirection;
+            Vector2 lookInput = _inputReader.LookValue;
             float deltaTime = Time.deltaTime;
 
             //ƒvƒŒƒCƒ„[Šî€‚ÌˆÚ“®•ûŒü‚ÅŒX‚¯‚½‚¢‚½‚ßrawInput‚ğ‚»‚Ì‚Ü‚Ü“n‚·
-            _cameraFollowController.LateTick(deltaTime,rawInput);
+            _cameraFollowController.LateTick(deltaTime,rawInput,lookPitch:lookInput.y);
 
             if (_isLockOn && _targetBuffer.HasTarget)
             {

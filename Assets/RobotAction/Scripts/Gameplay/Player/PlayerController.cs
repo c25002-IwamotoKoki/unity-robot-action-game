@@ -68,7 +68,7 @@ namespace RobotAction.Gameplay.Player
 
             _lookController = new PlayerLookController(_lookData,owner:transform);
 
-            _cameraFollowController = new PlayerCameraFollowController(_cameraFollowPoint, player:transform,_cameraFollowControllerData);
+            _cameraFollowController = new PlayerCameraFollowController(_cameraFollowPoint,_cameraFollowControllerData);
         }
 
         private void OnEnable()

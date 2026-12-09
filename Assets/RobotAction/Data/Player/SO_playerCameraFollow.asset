@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gameplay::RobotAction.Gameplay.Player.Camera.PlayerCameraFollowData
   _rotateAmount: 10
   _rotateSpeed: 2
+  _minLookPitch: -30
+  _maxLookPitch: 45

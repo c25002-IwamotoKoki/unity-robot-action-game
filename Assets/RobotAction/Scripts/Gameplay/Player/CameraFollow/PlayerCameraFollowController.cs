@@ -4,50 +4,59 @@ namespace RobotAction.Gameplay.Player.Camera
 {
     public class PlayerCameraFollowController
     {
+        private const float InputDeadZone = 0.001f;
+        private const float RollStopZone = 0.01f;
+
         private readonly Transform _followPoint;
-        private readonly Transform _player;
         private readonly PlayerCameraFollowData _data;
         private readonly Quaternion _defaultFollowLocalRotation;
 
-        private Vector2 _currentMoveDirection;
         private float _currentRoll;
+        private float _currentPitch;
         private bool _isDefaultState = true;
 
-        public PlayerCameraFollowController(Transform followPoint,Transform player,PlayerCameraFollowData data)
+        public PlayerCameraFollowController(Transform followPoint,PlayerCameraFollowData data)
         {
             _followPoint = followPoint;
-            _player = player;
             _data = data;
 
             _defaultFollowLocalRotation = _followPoint.localRotation;
         }
 
-        public void LateTick(float deltaTime,Vector2 moveDirection)
+        public void LateTick(float deltaTime,Vector2 moveDirection,float lookPitch)
         {
             if (deltaTime <= 0f) return;
 
-            _currentMoveDirection = moveDirection;
+            UpdateRoll(moveDirection.x,deltaTime);
+            UpdatePitch(lookPitch,deltaTime);
+            
+            ApplyRotate();
+        }
 
-            if (_currentMoveDirection == Vector2.zero)
+        private void UpdateRoll(float moveDirectionX, float deltaTime)
+        {
+            if (Mathf.Abs(moveDirectionX) <= InputDeadZone)
             {
                 ResetFollow(deltaTime);
                 return;
             }
-
-            TiltByMoveDirection(_currentMoveDirection.x,deltaTime);
-        }
-
-        private void TiltByMoveDirection(float moveDirectionX, float deltaTime)
-        {
-            if (moveDirectionX == 0f) return;
 
             float rotateAmount = _data.RotateAmount;
             float targetRoll = Mathf.Clamp(-moveDirectionX * rotateAmount, -rotateAmount, rotateAmount);
 
             _currentRoll = Mathf.Lerp(_currentRoll,targetRoll,_data.RotateSpeed * deltaTime);
 
-            Quaternion tiltRotation = Quaternion.Euler(0f,0f,_currentRoll);
-            _followPoint.localRotation = _defaultFollowLocalRotation * tiltRotation;
+            _isDefaultState = false;
+        }
+        private void UpdatePitch(float lookPitch,float deltaTime)
+        {
+            //こっちは自動
+            if(Mathf.Abs(lookPitch) <= InputDeadZone) return;
+
+            float rotateAmount = _data.RotateAmount;
+            float targetRoll = Mathf.Clamp(-lookPitch * rotateAmount, _data.MinLookPitch, _data.MaxLookPitch);
+
+            _currentPitch = Mathf.Lerp(_currentPitch, targetRoll, _data.RotateSpeed * deltaTime);
 
             _isDefaultState = false;
         }
@@ -56,18 +65,22 @@ namespace RobotAction.Gameplay.Player.Camera
         {
             if (_isDefaultState || deltaTime <= 0f) return;
 
+            //現段階でPitchは自動リセットする設計ではないためRollのみリセット
             _currentRoll = Mathf.Lerp(_currentRoll,0f,_data.RotateSpeed * deltaTime);
 
-            if (Mathf.Abs(_currentRoll) < 0.01f)
+            if (Mathf.Abs(_currentRoll) < RollStopZone)
             {
                 _currentRoll = 0;
                 _followPoint.localRotation = _defaultFollowLocalRotation;
                 _isDefaultState = true;
                 return;
             }
+        }
 
-            Quaternion toDefault = Quaternion.Euler(0f,0f,_currentRoll);
-            _followPoint.localRotation = _defaultFollowLocalRotation * toDefault;
+        private void ApplyRotate()
+        {
+            Quaternion targetRotation = Quaternion.Euler(_currentPitch,0f,_currentRoll);
+            _followPoint.localRotation = _defaultFollowLocalRotation * targetRotation;
         }
     }
 }

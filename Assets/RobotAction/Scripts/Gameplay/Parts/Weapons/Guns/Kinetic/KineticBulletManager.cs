@@ -72,7 +72,7 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
                     continue;
                 }
 
-                if (TryBulletHitProcess(activeBullet.Transform,deltaTime))
+                if (TryBulletHitProcess(activeBullet.Transform))
                 {
                     ReleaseBulletByIndex(i);
                 }
@@ -91,7 +91,7 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
 
             bullet.SetPositionAndRotation(_muzzlePoint.position, _muzzlePoint.rotation);
 
-            if(TryBulletHitProcess(bullet,deltaTime))
+            if(TryBulletHitProcess(bullet))
             {
                 _pool.Release(meshRenderer);
                 return;
@@ -122,16 +122,14 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
             _activeBulletList.RemoveAt(lastIndex);
         }
 
-        private bool TryBulletHitProcess(Transform bullet,float deltaTime)
+        private bool TryBulletHitProcess(Transform bullet)
         {
-            //–½’†”»’è‚Ég‚¤’e‚Ì‘å‚«‚³‚Íƒ‚ƒfƒ‹‚Ì·ˆÙ‚É‚æ‚é”j’]‚ğ–h‚®‚½‚ß”»’è—p‚Ì’e‚ÌŠî€”¼Œa‚Í1f‚ÉŒÅ’è‚µ‚Ü‚·B
-            float checkRadius = 1f + _gunData.BulletSpeed * deltaTime;
-
             LayerMask hitMask = _attackTargetLayer | _gunData.ObstacleLayer;
 
+            //–½’†”»’è‚Ég‚¤’e‚Ì‘å‚«‚³‚Íƒ‚ƒfƒ‹‚Ì·ˆÙ‚É‚æ‚é”j’]‚ğ–h‚®‚½‚ß”»’è—p‚Ì’e‚ÌŠî€”¼Œa‚Í1f‚ÉŒÅ’è‚µ‚Ü‚·B
             int hitCount = Physics.OverlapSphereNonAlloc(
                 bullet.position,
-                checkRadius,
+                _gunData.BulletHitRadius,
                 _hitColliders,
                 hitMask
             );

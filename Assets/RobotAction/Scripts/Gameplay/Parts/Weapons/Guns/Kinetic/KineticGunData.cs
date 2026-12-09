@@ -1,3 +1,4 @@
+using Codice.Client.BaseCommands;
 using UnityEngine;
 
 namespace RobotAction.Gameplay.Parts.Weapons.Guns
@@ -10,6 +11,8 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
         [SerializeField] private float _bulletSpeed;
         [SerializeField] private float _bulletBaseAttackPower;
         [SerializeField, Min(1)] private int _maxHitCount = 1;
+        [SerializeField] private float _minMuzzleAngle;
+        [SerializeField] private float _maxMuzzleAngle;
         [SerializeField] private LayerMask _obstacleLayer;
 
         public float FireRate => _fireRate;
@@ -17,6 +20,8 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
         public float BulletSpeed => _bulletSpeed;
         public float BulletBaseAttackPower => _bulletBaseAttackPower;
         public int MaxHitCount => _maxHitCount;
+        public float MinMuzzleAngle => _minMuzzleAngle;
+        public float MaxMuzzleAngle => _maxMuzzleAngle;
         public LayerMask ObstacleLayer => _obstacleLayer;
     }
 }

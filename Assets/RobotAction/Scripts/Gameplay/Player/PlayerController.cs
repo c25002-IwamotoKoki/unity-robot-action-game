@@ -141,17 +141,7 @@ namespace RobotAction.Gameplay.Player
             //ƒvƒŒƒCƒ„[Šî€‚ÌˆÚ“®•ûŒü‚ÅŒX‚¯‚½‚¢‚½‚ßrawInput‚ğ‚»‚Ì‚Ü‚Ü“n‚·
             _cameraFollowController.LateTick(deltaTime,rawInput,lookPitch:lookInput.y);
 
-            if (_isLockOn && _targetBuffer.HasTarget)
-            {
-                _selectTargetNum = Mathf.Clamp(_selectTargetNum, 0, _targetBuffer.Count - 1);
-
-                var target = _targetBuffer.CurrentTarget;
-                _lookController.TrackingTarget(target, deltaTime);
-            }
-            else
-            {
-                _lookController.UpdateYawRotation(_inputReader.LookValue.x, deltaTime, _inputReader.IsMouseLook);
-            }
+            _lookController.UpdateYawRotation(lookInput.x,deltaTime,_inputReader.IsMouseLook);
         }
 
         private void OnDisable()

@@ -13,15 +13,17 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
 
         private Collider[] _detectedColliders;
         private List<GunBase> _currentGuns;
+        private int _maxPickupCount;
 
         private void Awake()
         {
-            _currentGuns = new(_data.MaxPickupCount);
+            _maxPickupCount = _gunEquipPoints.Length;
+            _currentGuns = new(_maxPickupCount);
             _detectedColliders = new Collider[_data.MaxSearchCount];
 
-            if(_data.MaxPickupCount > _gunEquipPoints.Length)
+            if(_data.MaxSearchCount < _maxPickupCount)
             {
-                Debug.LogWarning("MaxPickupCountをMaxPickupCount以下にしてください");
+                Debug.LogWarning("MaxSearchCountをGunEquipPoints.Length以上にしてください");
             }
         }
 
@@ -92,7 +94,7 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
                     _currentGuns.Add(gun);
 
                     //検知数と拾える数は別なため上限になったらリターンする。
-                    if (_currentGuns.Count == _data.MaxPickupCount) return true;
+                    if (_currentGuns.Count == _maxPickupCount) return true;
                 }
             }
 

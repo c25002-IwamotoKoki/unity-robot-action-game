@@ -19,7 +19,10 @@ MonoBehaviour:
   _damage: 200
   _maxRange: 50
   _beamExtendSpeed: 500
+  _beamWidth: 1
   _maxHitCount: 5
+  _minMuzzleAngle: -3
+  _maxMuzzleAngle: 3
   _obstacleLayer:
     serializedVersion: 2
     m_Bits: 512

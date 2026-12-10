@@ -65,7 +65,8 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
 
         public override void SetTarget(Vector3 position)
         {
-            _muzzlePoint.LookAt(position);
+            _muzzlePoint.LookAt(position,transform.parent.up);
+            ClampMuzzleRotation();
         }
 
         public override void ResetTarget()
@@ -150,6 +151,29 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
                 _beamParticle.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             }
             _isfiring = false;
+        }
+
+        private void ClampMuzzleRotation()
+        {
+            Vector3 angle = _muzzlePoint.localEulerAngles;
+            float minAngle = _data.MinMuzzleAngle;
+            float maxAngle = _data.MaxMuzzleAngle;
+
+            angle.x = NormalizeAngle(angle.x);
+            angle.y = NormalizeAngle(angle.y);
+            angle.z = NormalizeAngle(angle.z);
+
+            angle.x = Mathf.Clamp(angle.x, minAngle, maxAngle);
+            angle.y = Mathf.Clamp(angle.y, minAngle, maxAngle);
+            angle.z = Mathf.Clamp(angle.z, minAngle, maxAngle);
+
+            _muzzlePoint.localEulerAngles = angle;
+        }
+
+        private float NormalizeAngle(float angle)
+        {
+            if (angle > 180f) angle -= 360f;
+            return angle;
         }
     }
 }

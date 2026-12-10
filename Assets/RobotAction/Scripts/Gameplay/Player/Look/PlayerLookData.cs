@@ -7,12 +7,10 @@ namespace RobotAction.Gameplay.Player.Look
     {
         [SerializeField] private float _mouseLookSensitivity;
         [SerializeField] private float _gamePadLookSensitivity;
-        [SerializeField] private float _targetLookSpeed;
         [SerializeField] private float _lookDeadZone = 0.2f;
 
         public float MouseLookSensitivity => _mouseLookSensitivity;
         public float GamePadLookSensitivity => _gamePadLookSensitivity;
-        public float TargetLookSpeed => _targetLookSpeed;
         public float LookDeadZone => _lookDeadZone;
     }
 }

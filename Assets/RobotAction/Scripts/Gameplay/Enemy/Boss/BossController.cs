@@ -23,7 +23,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
         //UI側などから頻繁にアクセスされるため複数回のC++層へのアクセスを防ぐためキャッシュ
         private Transform _thisTransform;
         private BossBrain _brain;
-        private Rigidbody _rididbody;
+        private Rigidbody _rigidbody;
         private IDamageable _playerDamageable;
         private bool _isDead;
 
@@ -34,7 +34,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
                 Debug.LogWarning("インスペクターから指定したPlayerにIDamageableが実装されていません");
             }
 
-            TryGetComponent(out _rididbody);
+            TryGetComponent(out _rigidbody);
             CurrentHealth = _data.MaxHealth;
             _thisTransform = transform;
         }
@@ -80,7 +80,15 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
         public void MoveForward()
         {
-            _rididbody.AddForce(transform.forward * _data.MoveSpeed, ForceMode.Force);
+            _rigidbody.AddForce(transform.forward * _data.MoveSpeed, ForceMode.Force);
+        }
+
+        /// <summary>
+        ///状態管理は使う側(Brain)で管理してもらう設計となっているため、フラグを持ちません。
+        /// </summary>
+        public void HaltMovement()
+        {
+            _rigidbody.linearVelocity = Vector3.zero;
         }
 
         public void AvoidObstacleProcess()
@@ -116,7 +124,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             if (Physics.Raycast(rightEdge, hitBoxModel.forward, _data.AvoidObstacleDistance, _data.ObstacleLayer))
             {
                 Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (-hitBoxModel.right + -hitBoxModel.forward);
-                _rididbody.MovePosition(_rididbody.position + avoidOffset);
+                _rigidbody.MovePosition(_rigidbody.position + avoidOffset);
                 return;
             }
 
@@ -124,7 +132,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
             if (Physics.Raycast(leftEdge, hitBoxModel.forward, _data.AvoidObstacleDistance, _data.ObstacleLayer))
             {
                 Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (hitBoxModel.right + -hitBoxModel.forward);
-                _rididbody.MovePosition(_rididbody.position + avoidOffset);
+                _rigidbody.MovePosition(_rigidbody.position + avoidOffset);
             }
         }
     }

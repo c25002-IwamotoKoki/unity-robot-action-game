@@ -60,6 +60,7 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
             if (_globalAttackTimer >= _globalAttackInterval && TrySetAttack())
             {
+                _owner.HaltMovement();
                 _currentState = BossState.Attack;
                 _currentAttack.Execute();
                 return;

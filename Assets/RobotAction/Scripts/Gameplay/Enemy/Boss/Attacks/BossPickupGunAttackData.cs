@@ -8,15 +8,13 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
         [Header("e‚ª“®“I‚É•Ï‚í‚é‚½‚ßƒCƒ“ƒXƒyƒNƒ^[ã‚Å‚ ‚ç‚©‚¶‚ßUŒ‚”ÍˆÍ‚ğİ’è")]
         [SerializeField] private float _attackRange;
         [SerializeField] private float _pickupRange;
-        [Header("GunEquipPoints‚Ì”‚æ‚è­‚È‚­İ’è‚µ‚Ä‚­‚¾‚³‚¢")]
-        [SerializeField, Min(1)] private int _maxPickupCount = 1;
+        [Header("“Áê‚È‹““®‚ğ‚³‚¹‚é—\’è‚ª‚È‚¢")]
         [SerializeField, Min(1)] private int _maxSearchCount = 1;
         [SerializeField] private LayerMask _searchLayer;
         [SerializeField] private LayerMask _attackTargetLayer;
 
         public float AttackRange => _attackRange;
         public float PickupRange => _pickupRange;
-        public int MaxPickupCount => _maxPickupCount;
         public int MaxSearchCount => _maxSearchCount;
         public LayerMask SearchLayer => _searchLayer;
         public LayerMask AttackTargetLayer => _attackTargetLayer;

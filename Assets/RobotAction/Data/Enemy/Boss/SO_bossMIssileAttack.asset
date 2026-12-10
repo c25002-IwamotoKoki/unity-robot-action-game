@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d758bdb4785756544b08522f8758f1cc, type: 3}
   m_Name: SO_bossMIssileAttack
   m_EditorClassIdentifier: Gameplay::RobotAction.Gameplay.Enemy.Boss.Attacks.BossMissileAttackData
-  _launcherData: {fileID: 11400000, guid: 65685483916b3f049b160a813244b72a, type: 2}
-  _staggerInterval: 0.3
-  _bulletCountPerAttack: 15
+  _launcherData: {fileID: 11400000, guid: 4d42c1f262d764a468bef94cb1dff9e3, type: 2}
+  _staggerInterval: 0.05
+  _bulletCountPerAttack: 20
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128

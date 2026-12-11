@@ -8,6 +8,7 @@ using RobotAction.Gameplay.Sensors;
 using System;
 using UnityEngine;
 using RobotAction.Gameplay.Player.Camera;
+using RobotAction.Gameplay.Player.WeaponAim;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -29,7 +30,10 @@ namespace RobotAction.Gameplay.Player
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
         [SerializeField] private PlayerCameraFollowData _cameraFollowControllerData;
+        [SerializeField] private PlayerWeaponAimControllerData _weaponAimControllerData;
         [SerializeField] private Transform _cameraFollowPoint;
+        [SerializeField] private Transform _rightHandBone;
+        [SerializeField] private Transform _leftHandBone;
         [SerializeField] private float _maxHealth;
 
         public float MaxHealth => _maxHealth;
@@ -47,6 +51,7 @@ namespace RobotAction.Gameplay.Player
         private AutoLockSensor _autoLockSensor;
         private PlayerLookController _lookController;
         private PlayerCameraFollowController _cameraFollowController;
+        private PlayerWeaponAimController _weaponAimController;
         private int _selectTargetNum;
         private bool _isRightAttacking;
         private bool _isLeftAttacking;
@@ -69,6 +74,13 @@ namespace RobotAction.Gameplay.Player
             _lookController = new PlayerLookController(_lookData,owner:transform);
 
             _cameraFollowController = new PlayerCameraFollowController(_cameraFollowPoint,_cameraFollowControllerData);
+
+            _weaponAimController = new PlayerWeaponAimController(
+                _weaponAimControllerData,
+                ownerRoot:transform.root,
+                _rightHandBone,
+                _leftHandBone
+            );
         }
 
         private void OnEnable()
@@ -137,11 +149,14 @@ namespace RobotAction.Gameplay.Player
             Vector2 rawInput = _inputReader.MoveDirection;
             Vector2 lookInput = _inputReader.LookValue;
             float deltaTime = Time.deltaTime;
+            bool isMouseLook = _inputReader.IsMouseLook;
 
             //ÉvÉåÉCÉÑÅ[äÓèÄÇÃà⁄ìÆï˚å¸Ç≈åXÇØÇΩÇ¢ÇΩÇﬂrawInputÇÇªÇÃÇ‹Ç‹ìnÇ∑
             _cameraFollowController.LateTick(deltaTime,rawInput,lookPitch:lookInput.y);
 
-            _lookController.UpdateYawRotation(lookInput.x,deltaTime,_inputReader.IsMouseLook);
+            _lookController.UpdateYawRotation(lookInput.x,deltaTime,isMouseLook);
+
+            _weaponAimController.LateTick(lookInput.y,deltaTime,isMouseLook);
         }
 
         private void OnDisable()

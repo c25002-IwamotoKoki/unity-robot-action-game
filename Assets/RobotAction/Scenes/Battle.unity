@@ -1532,9 +1532,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 2053530641}
   _leftWeaponHandler: {fileID: 1344314992}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &534760319
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1748,9 +1745,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 974378496}
   _leftWeaponHandler: {fileID: 1867007120}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &593630604
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1912,9 +1906,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 593414669}
   _leftWeaponHandler: {fileID: 1479706512}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &596289929
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2128,9 +2119,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 295518548}
   _leftWeaponHandler: {fileID: 1331045788}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &649468986
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3195,9 +3183,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1233539216}
   _leftWeaponHandler: {fileID: 222806380}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &953007574
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3411,9 +3396,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 39298689}
   _leftWeaponHandler: {fileID: 1264117001}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &976591813
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3882,9 +3864,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 152178104}
   _leftWeaponHandler: {fileID: 910762336}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1159372316
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4098,9 +4077,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1892373755}
   _leftWeaponHandler: {fileID: 187852595}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1211331513
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -4547,9 +4523,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1488705539}
   _leftWeaponHandler: {fileID: 1788673833}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1279664201
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5636,9 +5609,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 599839084}
   _leftWeaponHandler: {fileID: 983962679}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1578185227
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5800,9 +5770,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 708563266}
   _leftWeaponHandler: {fileID: 237193569}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1582442989
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6149,9 +6116,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1055560476}
   _leftWeaponHandler: {fileID: 1244654288}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1639680512
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6313,9 +6277,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1055870283}
   _leftWeaponHandler: {fileID: 1417111200}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &1651181618
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7174,9 +7135,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1768652764}
   _leftWeaponHandler: {fileID: 999623980}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &2037596545
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7338,9 +7296,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1205020892}
   _leftWeaponHandler: {fileID: 1093569328}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!54 &2048173584
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -27062,7 +27017,10 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 1456601139600328952}
   _leftWeaponHandler: {fileID: 3133254594904269246}
   _cameraFollowControllerData: {fileID: 11400000, guid: e804ef607742e8d4bbd59499d69cb9c5, type: 2}
+  _weaponAimControllerData: {fileID: 11400000, guid: 965596336cc441e4b92df5178e084f31, type: 2}
   _cameraFollowPoint: {fileID: 5059895571547493676}
+  _rightHandBone: {fileID: 2494617560675581808}
+  _leftHandBone: {fileID: 7750577853220692909}
   _maxHealth: 10000
 --- !u!1 &2841534101054748980
 GameObject:
@@ -65173,9 +65131,6 @@ MonoBehaviour:
   _rightWeaponHandler: {fileID: 3249821462681682089}
   _leftWeaponHandler: {fileID: 7920521746011743894}
   _weaponPartCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
-  _rushHitLayer:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!4 &8855076352586506472
 Transform:
   m_ObjectHideFlags: 0

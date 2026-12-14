@@ -176,7 +176,10 @@ namespace RobotAction.Gameplay.Player
 
             _inputReader.OnSwitchFartherTarget -= HandleSwitchRightTarget;
             _inputReader.OnSwitchCloserTarget -= HandleSwitchLeftTarget;
+        }
 
+        private void OnDestroy()
+        {
             _inputReader.Dispose();
         }
 

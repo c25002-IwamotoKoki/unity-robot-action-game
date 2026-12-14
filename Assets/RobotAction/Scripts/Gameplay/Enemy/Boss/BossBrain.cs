@@ -1,4 +1,5 @@
 using RobotAction.Gameplay.Combat;
+using RobotAction.Gameplay.Enemy.Boss.Attacks;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,8 +24,6 @@ namespace RobotAction.Gameplay.Enemy.Boss
         private BossState _currentState;
         private float _globalAttackTimer;
 
-        public BossState CurrentState => _currentState;
-
         public BossBrain(BossController owner, Transform player, IDamageable playerDamageable, float globalAttackInterval)
         {
             _owner = owner;
@@ -47,6 +46,9 @@ namespace RobotAction.Gameplay.Enemy.Boss
             //AttackStateであること自体が_currentAttackを保持している証拠なためnullチェックはしない
             if (_currentState == BossState.Attack)
             {
+                //攻撃中でも演出上相手の方を向き続ける
+                _owner.RotateTowardsPlayer();
+
                 //攻撃中に別の行動で上書きされることを防止
                 if (_currentAttack.IsExecuting) return;
 
@@ -58,13 +60,14 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
             if (_globalAttackTimer >= _globalAttackInterval && TrySetAttack())
             {
+                _owner.HaltMovement();
                 _currentState = BossState.Attack;
                 _currentAttack.Execute();
                 return;
             }
 
             //ここまで処理が回ってきているなら追いかける処理を行う
-            _owner.RotateTwordsToPlayer();
+            _owner.RotateTowardsPlayer();
             _owner.MoveForward();
             _owner.AvoidObstacleProcess();
         }

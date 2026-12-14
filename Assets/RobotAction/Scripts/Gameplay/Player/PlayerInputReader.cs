@@ -36,9 +36,9 @@ namespace RobotAction.Gameplay.Player
         public event Action OnSwitchFartherTarget;
         public event Action OnSwitchCloserTarget;
 
-        public PlayerInputReader(PlayerInputActions inputActions)
+        public PlayerInputReader()
         {
-            _inputActions = inputActions;
+            _inputActions = new PlayerInputActions();
 
             _moveAction = _inputActions.Player.Move;
             _boostAction = _inputActions.Player.Boost;

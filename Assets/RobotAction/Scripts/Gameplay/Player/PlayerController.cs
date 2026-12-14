@@ -7,6 +7,8 @@ using RobotAction.Gameplay.Player.Look;
 using RobotAction.Gameplay.Sensors;
 using System;
 using UnityEngine;
+using RobotAction.Gameplay.Player.Camera;
+using RobotAction.Gameplay.Player.WeaponAim;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -27,6 +29,11 @@ namespace RobotAction.Gameplay.Player
         [SerializeField] private PlayerLookData _lookData;
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
         [SerializeField] private WeaponPartHandler _leftWeaponHandler;
+        [SerializeField] private PlayerCameraFollowData _cameraFollowControllerData;
+        [SerializeField] private PlayerWeaponAimControllerData _weaponAimControllerData;
+        [SerializeField] private Transform _cameraFollowPoint;
+        [SerializeField] private Transform _rightHandBone;
+        [SerializeField] private Transform _leftHandBone;
         [SerializeField] private float _maxHealth;
 
         public float MaxHealth => _maxHealth;
@@ -43,6 +50,8 @@ namespace RobotAction.Gameplay.Player
         private EnergyCore _energyCore;
         private AutoLockSensor _autoLockSensor;
         private PlayerLookController _lookController;
+        private PlayerCameraFollowController _cameraFollowController;
+        private PlayerWeaponAimController _weaponAimController;
         private int _selectTargetNum;
         private bool _isRightAttacking;
         private bool _isLeftAttacking;
@@ -50,7 +59,7 @@ namespace RobotAction.Gameplay.Player
 
         private void Awake()
         {
-            _inputReader = new PlayerInputReader(new PlayerInputActions());
+            _inputReader = new PlayerInputReader();
 
             CurrentHealth = _maxHealth;
 
@@ -63,6 +72,15 @@ namespace RobotAction.Gameplay.Player
             _autoLockSensor = new(transform, _autoLockSensorData, _targetBuffer);
 
             _lookController = new PlayerLookController(_lookData,owner:transform);
+
+            _cameraFollowController = new PlayerCameraFollowController(_cameraFollowPoint,_cameraFollowControllerData);
+
+            _weaponAimController = new PlayerWeaponAimController(
+                _weaponAimControllerData,
+                ownerRoot:transform.root,
+                _rightHandBone,
+                _leftHandBone
+            );
         }
 
         private void OnEnable()
@@ -91,8 +109,10 @@ namespace RobotAction.Gameplay.Player
 
         private void Update()
         {
-            _autoLockSensor?.Tick(Time.deltaTime, transform.position);
-            _energyCore?.Tick(Time.deltaTime);
+            float deltaTime = Time.deltaTime;
+
+            _autoLockSensor?.Tick(deltaTime, transform.position);
+            _energyCore?.Tick(deltaTime);
 
             Vector2 rawInput = _inputReader.MoveDirection;
             Vector3 moveDirection = transform.forward * rawInput.y + transform.right * rawInput.x;
@@ -105,6 +125,7 @@ namespace RobotAction.Gameplay.Player
                 {
                     var target = _targetBuffer.CurrentTarget;
                     _rightWeaponHandler.SetTarget(target.position);
+                    _rightWeaponHandler.SetTarget(target);
                 }
 
                 _rightWeaponHandler.Attack();
@@ -116,6 +137,7 @@ namespace RobotAction.Gameplay.Player
                 {
                     var target = _targetBuffer.CurrentTarget;
                     _leftWeaponHandler.SetTarget(target.position);
+                    _leftWeaponHandler.SetTarget(target);
                 }
 
                 _leftWeaponHandler.Attack();
@@ -124,17 +146,17 @@ namespace RobotAction.Gameplay.Player
 
         private void LateUpdate()
         {
-            if (_isLockOn && _targetBuffer.HasTarget)
-            {
-                _selectTargetNum = Mathf.Clamp(_selectTargetNum, 0, _targetBuffer.Count - 1);
+            Vector2 rawInput = _inputReader.MoveDirection;
+            Vector2 lookInput = _inputReader.LookValue;
+            float deltaTime = Time.deltaTime;
+            bool isMouseLook = _inputReader.IsMouseLook;
 
-                var target = _targetBuffer.CurrentTarget;
-                _lookController.TrackingTarget(target, Time.deltaTime);
-            }
-            else
-            {
-                _lookController.UpdateYawRotation(_inputReader.LookValue.x, Time.deltaTime, _inputReader.IsMouseLook);
-            }
+            //ÉvÉåÉCÉÑÅ[äÓèÄÇÃà⁄ìÆï˚å¸Ç≈åXÇØÇΩÇ¢ÇΩÇﬂrawInputÇÇªÇÃÇ‹Ç‹ìnÇ∑
+            _cameraFollowController.LateTick(deltaTime,rawInput,lookPitch:lookInput.y);
+
+            _lookController.UpdateYawRotation(lookInput.x,deltaTime,isMouseLook);
+
+            _weaponAimController.LateTick(lookInput.y,deltaTime,isMouseLook);
         }
 
         private void OnDisable()
@@ -154,7 +176,10 @@ namespace RobotAction.Gameplay.Player
 
             _inputReader.OnSwitchFartherTarget -= HandleSwitchRightTarget;
             _inputReader.OnSwitchCloserTarget -= HandleSwitchLeftTarget;
+        }
 
+        private void OnDestroy()
+        {
             _inputReader.Dispose();
         }
 
@@ -240,7 +265,7 @@ namespace RobotAction.Gameplay.Player
                     _targetBuffer.Count - 1
                 );
 
-                _targetBuffer.CurrentTarget = _targetBuffer.GetByIndex(_selectTargetNum);
+                _targetBuffer.SetCurrentTargetByIndex(_selectTargetNum);
             }
         }
 
@@ -255,7 +280,7 @@ namespace RobotAction.Gameplay.Player
                     _targetBuffer.Count - 1
                 );
 
-                _targetBuffer.CurrentTarget = _targetBuffer.GetByIndex(_selectTargetNum);
+                _targetBuffer.SetCurrentTargetByIndex(_selectTargetNum);
             }
         }
     }

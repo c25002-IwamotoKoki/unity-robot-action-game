@@ -9,17 +9,22 @@ namespace RobotAction.Gameplay.Enemy.Boss
     public sealed class BossController : MonoBehaviour, IDamageable, ITargetable
     {
         public event Action OnDied;
-        public Transform Transform => transform;
+
+        public Transform TargetTransform => _thisTransform;
+        public Vector3 HealthBarOffset => _data.HealthBarOffset;
+        public float MaxHealth => _data.MaxHealth;
+        public float CurrentHealth { get; private set; }
 
         //ボスがプレイヤーを見失うなどは考えていないためそのままつかんでおきます
         [SerializeField] private Transform _player;
         [SerializeField] private Collider _hitBox;
         [SerializeField] private BossData _data;
 
+        //UI側などから頻繁にアクセスされるため複数回のC++層へのアクセスを防ぐためキャッシュ
+        private Transform _thisTransform;
         private BossBrain _brain;
-        private Rigidbody _rididbody;
+        private Rigidbody _rigidbody;
         private IDamageable _playerDamageable;
-        private float _currentHealth;
         private bool _isDead;
 
         private void Awake()
@@ -29,8 +34,9 @@ namespace RobotAction.Gameplay.Enemy.Boss
                 Debug.LogWarning("インスペクターから指定したPlayerにIDamageableが実装されていません");
             }
 
-            TryGetComponent(out _rididbody);
-            _currentHealth = _data.MaxHealth;
+            TryGetComponent(out _rigidbody);
+            CurrentHealth = _data.MaxHealth;
+            _thisTransform = transform;
         }
 
         private void Start()
@@ -47,16 +53,16 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
         public void GetDamage(float damage)
         {
-            _currentHealth -= damage;
+            CurrentHealth -= damage;
 
-            if(_currentHealth <= 0)
+            if(CurrentHealth <= 0)
             {
                 OnDied?.Invoke();
                 _isDead = true;
             }
         }
 
-        public void RotateTwordsToPlayer()
+        public void RotateTowardsPlayer()
         {
             Vector3 direction = (_player.position - transform.position).normalized;
 
@@ -74,7 +80,15 @@ namespace RobotAction.Gameplay.Enemy.Boss
 
         public void MoveForward()
         {
-            _rididbody.AddForce(transform.forward * _data.MoveSpeed, ForceMode.Force);
+            _rigidbody.AddForce(transform.forward * _data.MoveSpeed, ForceMode.Force);
+        }
+
+        /// <summary>
+        ///状態管理は使う側(Brain)で管理してもらう設計となっているため、フラグを持ちません。
+        /// </summary>
+        public void HaltMovement()
+        {
+            _rigidbody.linearVelocity = Vector3.zero;
         }
 
         public void AvoidObstacleProcess()
@@ -110,15 +124,15 @@ namespace RobotAction.Gameplay.Enemy.Boss
             if (Physics.Raycast(rightEdge, hitBoxModel.forward, _data.AvoidObstacleDistance, _data.ObstacleLayer))
             {
                 Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (-hitBoxModel.right + -hitBoxModel.forward);
-                _rididbody.MovePosition(_rididbody.position + avoidOffset);
+                _rigidbody.MovePosition(_rigidbody.position + avoidOffset);
                 return;
             }
 
             //上記処理の逆
             if (Physics.Raycast(leftEdge, hitBoxModel.forward, _data.AvoidObstacleDistance, _data.ObstacleLayer))
             {
-                Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (-hitBoxModel.right + -hitBoxModel.forward);
-                _rididbody.MovePosition(_rididbody.position + avoidOffset);
+                Vector3 avoidOffset = _data.AvoidObstacleSpeed * Time.deltaTime * (hitBoxModel.right + -hitBoxModel.forward);
+                _rigidbody.MovePosition(_rigidbody.position + avoidOffset);
             }
         }
     }

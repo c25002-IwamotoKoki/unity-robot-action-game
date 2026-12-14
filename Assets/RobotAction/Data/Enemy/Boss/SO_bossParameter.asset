@@ -21,3 +21,4 @@ MonoBehaviour:
   _obstacleLayer:
     serializedVersion: 2
     m_Bits: 512
+  _healthBarOffset: {x: 0, y: 10, z: 0}

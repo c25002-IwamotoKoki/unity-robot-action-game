@@ -20,6 +20,8 @@ MonoBehaviour:
   _bulletSpeed: 100
   _bulletBaseAttackPower: 70
   _maxHitCount: 1
+  _minMuzzleAngle: -3
+  _maxMuzzleAngle: 3
   _obstacleLayer:
     serializedVersion: 2
     m_Bits: 512

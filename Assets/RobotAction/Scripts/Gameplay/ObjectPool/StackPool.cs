@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,30 +17,40 @@ namespace RobotAction.Gameplay.ObjectPool
         private readonly Stack<T> _pool;
         private readonly HashSet<T> _poolItemSet;
         private readonly T _prefab;
+        private readonly bool _autoSetActive;
 
-        public StackPool(T prefab, int capacity)
-            : this(prefab,capacity,prefab.transform.localScale)
+        public StackPool(T prefab, int capacity,Action<T, StackPool<T>> onCreatedItem,bool autoSetActive = true)
+            : this(prefab,capacity,autoSetActive,onCreatedItem)
         {
         }
 
-        public StackPool(T prefab,int capacity,Vector3 instanceLocalScale)
+        /// <summary>
+        /// <paramref name="onCreatedItem"/>はDI用関数を入れることを想定しています。
+        /// オブジェクト生成時、SetActive(false)前に呼ばれます。
+        /// <br/><paramref name="autoSetActive"/>は初期化時、貸し出し時に自動でSetActive()するかどうかを決めるものです。
+        /// </summary>
+        /// <param name="prefab"></param>
+        /// <param name="capacity"></param>
+        /// <param name="onCreatedItem"></param>
+        public StackPool(T prefab, int capacity, bool autoSetActive = true,Action<T,StackPool<T>> onCreatedItem = null)
         {
             _pool = new Stack<T>(capacity);
             _poolItemSet = new HashSet<T>(capacity);
             _prefab = prefab;
+            _autoSetActive = autoSetActive;
 
-            Prewarm(capacity, instanceLocalScale);
+            Prewarm(capacity,onCreatedItem);
         }
 
-        private void Prewarm(int capacity, Vector3 instanceLocalScale)
+        private void Prewarm(int capacity,Action<T,StackPool<T>> onCreatedItem = null)
         {
             GameObject inPoolItemsParent = new GameObject($"{_prefab.name}InPoolParent");
 
             for(int i = 0; i < capacity; i ++)
             {
-                T item = Object.Instantiate(_prefab, inPoolItemsParent.transform);
-                item.transform.localScale = instanceLocalScale;
-                item.gameObject.SetActive(false);
+                T item = UnityEngine.Object.Instantiate(_prefab, inPoolItemsParent.transform);
+                onCreatedItem?.Invoke(item,this);
+                if(_autoSetActive) item.gameObject.SetActive(false);
 
                 _pool.Push(item);
                 _poolItemSet.Add(item);
@@ -57,7 +68,8 @@ namespace RobotAction.Gameplay.ObjectPool
 
             T item = _pool.Pop();
             _poolItemSet.Remove(item);
-            item.gameObject.SetActive(true);
+
+            if(_autoSetActive) item.gameObject.SetActive(true);
 
             return item;
         }
@@ -68,7 +80,8 @@ namespace RobotAction.Gameplay.ObjectPool
 
             if (!_poolItemSet.Add(item)) return;
 
-            item.gameObject.SetActive(false);
+            if(_autoSetActive) item.gameObject.SetActive(false);
+
             _pool.Push(item);
         }
     }

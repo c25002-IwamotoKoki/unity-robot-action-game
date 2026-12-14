@@ -14,11 +14,14 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         public int RemainingUseCount => CurrentPart?.RemainingUseCount ?? default;
         public int MaxUseCount => CurrentPart?.MaxUseCount ?? default;
+        public float AttackRange => CurrentPart?.AttackRange ?? default;
 
-        [SerializeField] private float _weaponSarchRange;
-        [SerializeField, Min(1)] private int _maxWeaponSarch;
-        [SerializeField] private LayerMask _sarchLayer;
+        [SerializeField] private float _weaponSearchRange;
+        [SerializeField, Min(1)] private int _maxWeaponSearch;
+        [SerializeField] private LayerMask _weaponSearchLayer;
         [SerializeField] private LayerMask _attackTargetLayer;
+
+        protected Transform CurrentTarget { get; private set; }
 
         private Collider[] _detectedColliders;
         private List<IWeaponPart> _detectedWeaponParts;
@@ -26,8 +29,8 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         private void Awake()
         {
-            _detectedColliders = new Collider[_maxWeaponSarch];
-            _detectedWeaponParts = new(_maxWeaponSarch);
+            _detectedColliders = new Collider[_maxWeaponSearch];
+            _detectedWeaponParts = new(_maxWeaponSearch);
         }
 
         private void Start()
@@ -45,7 +48,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         {
             if(CurrentPart != null)
             {
-                CurrentPart.OnWeaponStatusChanged -= OnWeaponStatusChanged;
+                CurrentPart.OnWeaponStatusChanged -= HandleWeaponStatusChanged;
             }
         }
 
@@ -77,6 +80,11 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public void SetTarget(Vector3 position)
         {
             CurrentPart?.SetTarget(position);
+        }
+
+        public void SetTarget(Transform target)
+        {
+            CurrentPart?.SetTarget(target);
         }
 
         public void ResetTarget()
@@ -115,9 +123,9 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
             int searchCount = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                _weaponSarchRange,
+                _weaponSearchRange,
                 _detectedColliders,
-                _sarchLayer
+                _weaponSearchLayer
             );
 
             SortDetectedCollidersByProximity(searchCount);

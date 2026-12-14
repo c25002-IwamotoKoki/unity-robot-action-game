@@ -48,7 +48,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         {
             if(CurrentPart != null)
             {
-                CurrentPart.OnWeaponStatusChanged -= OnWeaponStatusChanged;
+                CurrentPart.OnWeaponStatusChanged -= HandleWeaponStatusChanged;
             }
         }
 

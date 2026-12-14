@@ -59,7 +59,7 @@ namespace RobotAction.Gameplay.Player
 
         private void Awake()
         {
-            _inputReader = new PlayerInputReader(new PlayerInputActions());
+            _inputReader = new PlayerInputReader();
 
             CurrentHealth = _maxHealth;
 
@@ -176,7 +176,10 @@ namespace RobotAction.Gameplay.Player
 
             _inputReader.OnSwitchFartherTarget -= HandleSwitchRightTarget;
             _inputReader.OnSwitchCloserTarget -= HandleSwitchLeftTarget;
+        }
 
+        private void OnDestroy()
+        {
             _inputReader.Dispose();
         }
 

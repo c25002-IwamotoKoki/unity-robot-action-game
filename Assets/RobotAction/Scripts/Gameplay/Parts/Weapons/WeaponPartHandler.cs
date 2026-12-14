@@ -16,9 +16,9 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public int MaxUseCount => CurrentPart?.MaxUseCount ?? default;
         public float AttackRange => CurrentPart?.AttackRange ?? default;
 
-        [SerializeField] private float _weaponSarchRange;
-        [SerializeField, Min(1)] private int _maxWeaponSarch;
-        [SerializeField] private LayerMask _sarchLayer;
+        [SerializeField] private float _weaponSearchRange;
+        [SerializeField, Min(1)] private int _maxWeaponSearch;
+        [SerializeField] private LayerMask _weaponSearchLayer;
         [SerializeField] private LayerMask _attackTargetLayer;
 
         protected Transform CurrentTarget { get; private set; }
@@ -29,8 +29,8 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         private void Awake()
         {
-            _detectedColliders = new Collider[_maxWeaponSarch];
-            _detectedWeaponParts = new(_maxWeaponSarch);
+            _detectedColliders = new Collider[_maxWeaponSearch];
+            _detectedWeaponParts = new(_maxWeaponSearch);
         }
 
         private void Start()
@@ -123,9 +123,9 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
             int searchCount = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                _weaponSarchRange,
+                _weaponSearchRange,
                 _detectedColliders,
-                _sarchLayer
+                _weaponSearchLayer
             );
 
             SortDetectedCollidersByProximity(searchCount);

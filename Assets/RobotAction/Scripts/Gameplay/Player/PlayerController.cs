@@ -59,7 +59,7 @@ namespace RobotAction.Gameplay.Player
 
         private void Awake()
         {
-            _inputReader = new PlayerInputReader(new PlayerInputActions());
+            _inputReader = new PlayerInputReader();
 
             CurrentHealth = _maxHealth;
 

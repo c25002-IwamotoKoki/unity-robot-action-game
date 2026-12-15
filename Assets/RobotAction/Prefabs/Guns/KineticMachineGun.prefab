@@ -5006,8 +5006,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8da8a364ccf9f742a2cc92ed0cd2b42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.Guns.DefaultKineticGun
+  _muzzlePoint: {fileID: 1905258100040762344}
   _data: {fileID: 11400000, guid: a3b0f45a25f693f4ea7e93c28b481278, type: 2}
-  _muzzleTransform: {fileID: 1905258100040762344}
   _bulletPrefab: {fileID: 8208875791446754374, guid: ca3a2261e7c4e34419cd23264b001614, type: 3}
   _shotParticle: {fileID: 7574093393892041594}
 --- !u!65 &6760311632964275847

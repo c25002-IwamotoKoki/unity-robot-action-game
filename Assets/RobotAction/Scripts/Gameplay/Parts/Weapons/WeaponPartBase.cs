@@ -16,7 +16,6 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public int RemainingUseCount { get; protected set; }
         public abstract int MaxUseCount { get; }
 
-
         //Œp³æ‚©‚ç‚ÌˆÓ}‚µ‚È‚¢’l‚Ì•ÏX‚ğ–h‚®‚½‚ßAŒp³æ‚ÌƒNƒ‰ƒX‚É‘Î‚µ‚Ä“Ç‚İæ‚èê—p‚Å•Û
         protected Transform CurrentTarget { get; private set; }
         protected LayerMask AttackTargetLayer { get; private set; }

@@ -58,7 +58,7 @@ namespace RobotAction.Root.Battle
             _batteFlowController.OnPlayerDied += HandlePlayerDied;
             _batteFlowController.OnBossDied += GameClearProcess;
 
-            _reticleHudView.Initialized(_player.AutoLockSensor,_player.RightWeaponPartsHandler,_player.LeftWeaponPartsHandler);
+            _reticleHudView.Initialize(_player.AutoLockSensor,_player.RightWeaponPartsHandler,_player.LeftWeaponPartsHandler);
             _gameHudView.SetKiilCount(_requiredKillCount,_batteFlowController.CurrentDiedEnemyCount);
 
             _enemyManager.Initialize(_batteFlowController);

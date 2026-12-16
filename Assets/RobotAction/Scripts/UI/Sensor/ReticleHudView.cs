@@ -38,45 +38,56 @@ namespace RobotAction.UI.Sensor
 
         private void LateUpdate()
         {
-            if (_autoLockSensorStatus.IsActive && _autoLockSensorStatus.HasLockOnTarget)
-            {
-                Vector3 targetPosition = _camera.WorldToScreenPoint(_autoLockSensorStatus.CurrentLockOnPosition);
-
-                if (targetPosition.z < 0) return;
-
-                _lockOnReticle.position = Vector3.SmoothDamp(
-                    _lockOnReticle.position,
-                    targetPosition,
-                    ref _dampVelocity,
-                    _reticleSmoothDamp
-                );
-
-                //ここからHealthBar関連
-                Vector3 healthBarTargetPosition = _camera.WorldToScreenPoint(
-                    _autoLockSensorStatus.CurrentLockOnPosition +
-                    _autoLockSensorStatus.TargetHealthBarOffset
-                );
-
-                //ReticleSmmothDampで移動させることでLockOnReticleと同じ速度で動くようにする
-                _targetHealthBarRect.position = Vector3.SmoothDamp(
-                    _targetHealthBarRect.position,
-                    healthBarTargetPosition,
-                    ref _targetHealthBarDampVelocity,
-                    _reticleSmoothDamp
-                );
-
-                _targetHealthBar.fillAmount = _autoLockSensorStatus.TargetNormalizedHealth;
-            }
-            else
-            {
-                _lockOnReticle.position = OffScreenPosition;
-                _dampVelocity = Vector3.zero;
-                _targetHealthBarRect.position = OffScreenPosition;
-                _targetHealthBarDampVelocity = Vector3.zero;
-            }
+            UpdateLockOnUI();
 
             UpdateWeaponReticle(_rightWeaponReticleRect, _rightWeaponPartHandler, ref _rightWeaponReticleDampVelocity);
             UpdateWeaponReticle(_leftWeaponReticleRect, _leftWeaponPartHandler, ref _leftWeaponReticleDampVelocity);
+        }
+
+        private void UpdateLockOnUI()
+        {
+            if (!_autoLockSensorStatus.IsActive || !_autoLockSensorStatus.HasLockOnTarget)
+            {
+                ResetLockOnReticle();
+                return;
+            }
+
+            Vector3 targetPosition = _camera.WorldToScreenPoint(_autoLockSensorStatus.CurrentLockOnPosition);
+
+            if (targetPosition.z < 0) return;
+
+            targetPosition.z = 0f;
+
+            _lockOnReticle.position = Vector3.SmoothDamp(
+                _lockOnReticle.position,
+                targetPosition,
+                ref _dampVelocity,
+                _reticleSmoothDamp
+            );
+
+            //ここからHealthBar関連
+            Vector3 healthBarTargetPosition = _camera.WorldToScreenPoint(
+                _autoLockSensorStatus.CurrentLockOnPosition +
+                _autoLockSensorStatus.TargetHealthBarOffset
+            );
+
+            //ReticleSmmothDampで移動させることでLockOnReticleと同じ速度で動くようにする
+            _targetHealthBarRect.position = Vector3.SmoothDamp(
+                _targetHealthBarRect.position,
+                healthBarTargetPosition,
+                ref _targetHealthBarDampVelocity,
+                _reticleSmoothDamp
+            );
+
+            _targetHealthBar.fillAmount = _autoLockSensorStatus.TargetNormalizedHealth;
+        }
+
+        private void ResetLockOnReticle()
+        {
+            _lockOnReticle.position = OffScreenPosition;
+            _dampVelocity = Vector3.zero;
+            _targetHealthBarRect.position = OffScreenPosition;
+            _targetHealthBarDampVelocity = Vector3.zero;
         }
 
         private void UpdateWeaponReticle(RectTransform rect,IWeaponPartHandler handler, ref Vector3 dampVelocity)
@@ -113,7 +124,7 @@ namespace RobotAction.UI.Sensor
             rect.position = Vector3.SmoothDamp(rect.position,targetPos,ref dampVelocity,_reticleSmoothDamp);
         }
 
-        public void Initialized(
+        public void Initialize(
             IAutoLockSensorStatus autoLockSensorStatus,
             IWeaponPartHandler rightHandler,
             IWeaponPartHandler leftHandler

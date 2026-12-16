@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace RobotAction.UI.Sensor
 {
-    public sealed class LockOnHudView : MonoBehaviour
+    public sealed class ReticleHudView : MonoBehaviour
     {
         private readonly Vector3 OffScreenPosition = new Vector3(-9999f,-9999f,-9999f);
 

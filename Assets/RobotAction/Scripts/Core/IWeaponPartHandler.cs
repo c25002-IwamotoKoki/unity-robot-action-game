@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 namespace RobotAction.Core
 {
@@ -6,6 +7,9 @@ namespace RobotAction.Core
     {
         public int MaxUseCount { get; }
         public int RemainingUseCount { get; }
+        public float AttackRange { get; }
+        public Vector3 AttackPointPosition { get; }
+        public Vector3 AttackPointForward { get; }
 
         public event Action OnWeaponStatusChanged;
 

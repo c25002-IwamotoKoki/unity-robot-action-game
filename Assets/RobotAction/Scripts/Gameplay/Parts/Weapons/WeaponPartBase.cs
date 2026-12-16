@@ -15,6 +15,9 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public float AttackRange { get; protected set; }
         public int RemainingUseCount { get; protected set; }
         public abstract int MaxUseCount { get; }
+        protected abstract Transform AttackPoint { get; }//TODO: abstruct化
+        public Vector3 AttackPointPosition => AttackPoint.position;
+        public Vector3 AttackPointForward => AttackPoint.forward;
 
         //継承先からの意図しない値の変更を防ぐため、継承先のクラスに対して読み取り専用で保持
         protected Transform CurrentTarget { get; private set; }

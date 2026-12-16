@@ -11,6 +11,8 @@ namespace RobotAction.Gameplay.Parts.Weapons.Missiles
         [SerializeField] private MissileLauncherData _data;
         [SerializeField] private Transform _muzzlePoint;
 
+        protected override Transform AttackPoint => _muzzlePoint;
+
         private StackPool<MissileBullet> _bulletPool;
         private float _fireCoolTimer;
         private bool _isFired;

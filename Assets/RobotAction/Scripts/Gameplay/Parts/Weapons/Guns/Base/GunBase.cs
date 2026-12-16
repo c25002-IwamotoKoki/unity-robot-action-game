@@ -6,6 +6,7 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
     {
         [SerializeField] protected Transform _muzzlePoint;
 
+        protected override Transform AttackPoint => _muzzlePoint;
         protected abstract GunData BaseData { get; }
         protected float FireRate => BaseData.FireRate;
 

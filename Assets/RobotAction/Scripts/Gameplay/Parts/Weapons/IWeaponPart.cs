@@ -8,7 +8,8 @@ namespace RobotAction.Gameplay.Parts
     {
         public float AttackRange { get; }
         public IAudioService AudioService { get; }
-
+        public Vector3 AttackPointPosition {  get; }
+        public Vector3 AttackPointForward { get;}
         public void SetTarget(Vector3 position);
         public void SetTarget(Transform target);
 

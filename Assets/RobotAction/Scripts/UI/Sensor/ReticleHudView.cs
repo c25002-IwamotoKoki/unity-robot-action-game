@@ -83,7 +83,7 @@ namespace RobotAction.UI.Sensor
         {
             if (!hasLockOn || !isLockOnVisible)
             {
-                ResetLockOnReticle();
+                ResetLockOnUI();
                 return;
             }
 
@@ -111,7 +111,7 @@ namespace RobotAction.UI.Sensor
             _targetHealthBar.fillAmount = _autoLockSensorStatus.TargetNormalizedHealth;
         }
 
-        private void ResetLockOnReticle()
+        private void ResetLockOnUI()
         {
             _lockOnReticle.position = OffScreenPosition;
             _dampVelocity = Vector3.zero;

@@ -17958,11 +17958,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSearchRange: 0
-  _maxWeaponSearch: 0
+  _weaponSearchRange: 20
+  _maxWeaponSearch: 3
   _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -29622,11 +29622,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSearchRange: 0
-  _maxWeaponSearch: 0
+  _weaponSearchRange: 20
+  _maxWeaponSearch: 3
   _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 256

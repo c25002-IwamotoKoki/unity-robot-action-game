@@ -79,7 +79,7 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
                 _data.SearchLayer
             );
 
-            if (hitCount <= 0) return false;
+            if (hitCount <= 0) return _currentGuns.Count > 0;
 
             //‹ß‚¢‚à‚Ì‚©‚ç‡‚ÉE‚¤‚½‚ß‚É•À‚×‘Ö‚¦
             SortDetectedCollidersByProximity(hitCount);
@@ -94,7 +94,7 @@ namespace RobotAction.Gameplay.Enemy.Boss.Attacks
                     _currentGuns.Add(gun);
 
                     //ŒŸ’m”‚ÆE‚¦‚é”‚Í•Ê‚È‚½‚ßãŒÀ‚É‚È‚Á‚½‚çƒŠƒ^[ƒ“‚·‚éB
-                    if (_currentGuns.Count == _maxPickupCount) return true;
+                    if (_currentGuns.Count >= _maxPickupCount) return true;
                 }
             }
 

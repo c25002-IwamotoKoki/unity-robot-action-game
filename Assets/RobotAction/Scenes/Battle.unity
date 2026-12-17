@@ -238,11 +238,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -507,11 +507,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -696,11 +696,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -748,11 +748,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -800,11 +800,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -852,11 +852,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -1030,6 +1030,81 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &408754820
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 408754821}
+  - component: {fileID: 408754823}
+  - component: {fileID: 408754822}
+  m_Layer: 5
+  m_Name: RightWeaponReticle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &408754821
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408754820}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5392801375806278731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960, y: -540}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &408754822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408754820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.21470022, g: 0.7433963, b: 0.15008187, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 6ae6459561be68c47bd2d3552aca058b, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &408754823
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408754820}
+  m_CullTransparentMesh: 1
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1553,7 +1628,7 @@ MonoBehaviour:
   _player: {fileID: 2837983383731569512}
   _playerStatusHudView: {fileID: 685751236}
   _gameHudView: {fileID: 1588458733}
-  _lockOnHudView: {fileID: 1540643947}
+  _reticleHudView: {fileID: 1540643947}
   _bossController: {fileID: 2198935043135988757}
   _submitAction: {fileID: -2224004719201779753, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
   _audioManager: {fileID: 1157528532}
@@ -1780,11 +1855,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -2154,11 +2229,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -2419,11 +2494,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -2686,6 +2761,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 794684514}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &800328778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 800328779}
+  - component: {fileID: 800328781}
+  - component: {fileID: 800328780}
+  m_Layer: 5
+  m_Name: LeftWeaponReticle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &800328779
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800328778}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5392801375806278731}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 960, y: -540}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &800328780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800328778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.21470022, g: 0.7433963, b: 0.15008187, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 6ae6459561be68c47bd2d3552aca058b, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &800328781
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800328778}
+  m_CullTransparentMesh: 1
 --- !u!1 &821794610
 GameObject:
   m_ObjectHideFlags: 0
@@ -3143,11 +3293,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3431,11 +3581,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3644,11 +3794,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3696,11 +3846,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3748,11 +3898,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3800,11 +3950,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -3852,11 +4002,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4112,11 +4262,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4454,11 +4604,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4506,11 +4656,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4558,11 +4708,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4951,11 +5101,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5093,11 +5243,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5266,11 +5416,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5516,11 +5666,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5568,11 +5718,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5708,7 +5858,7 @@ GameObject:
   - component: {fileID: 1540643948}
   - component: {fileID: 1540643947}
   m_Layer: 0
-  m_Name: LockOnHudView
+  m_Name: ReticleHudView
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5728,7 +5878,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: UI::RobotAction.UI.Sensor.LockOnHudView
   _lockOnReticle: {fileID: 931641329}
   _targetHealthBar: {fileID: 162451993}
+  _rightWeaponReticle: {fileID: 408754822}
+  _leftWeaponReticle: {fileID: 800328780}
   _camera: {fileID: 330585545}
+  _weaponInRangeReticleColor: {r: 1, g: 0, b: 0, a: 1}
   _reticleSmoothDamp: 0.05
 --- !u!4 &1540643948
 Transform:
@@ -6618,11 +6771,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -6670,11 +6823,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -6851,11 +7004,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -6903,11 +7056,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -7668,11 +7821,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -17805,11 +17958,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 20
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -29469,11 +29622,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 20
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -30292,11 +30445,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -43055,6 +43208,8 @@ RectTransform:
   - {fileID: 1815539650}
   - {fileID: 7451812028906569349}
   - {fileID: 931641329}
+  - {fileID: 408754821}
+  - {fileID: 800328779}
   - {fileID: 162451992}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -59367,11 +59522,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f0b5b20c46312a42a1f60e0a33db8e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartsHandler
-  _weaponSarchRange: 10
-  _maxWeaponSarch: 3
-  _sarchLayer:
+  _weaponSearchRange: 0
+  _maxWeaponSearch: 0
+  _weaponSearchLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   _attackTargetLayer:
     serializedVersion: 2
     m_Bits: 128

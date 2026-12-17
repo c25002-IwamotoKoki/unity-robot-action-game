@@ -7,13 +7,12 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
 {
     public class EnergyGun : GunBase
     {
-        [SerializeField] private Transform _muzzlePoint;
         [SerializeField] private ParticleSystem _beamParticle;
         [SerializeField] private EnergyGunData _data;
 
         public override int MaxUseCount => _data.MaxAmmo;
 
-        protected override float FireRate => _data.FireRate;
+        protected override GunData BaseData => _data;
 
         private Collider[] _hitColliders;
         private HashSet<int> _damagedTargetIds;
@@ -61,17 +60,6 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
             {
                 StopFire();
             }
-        }
-
-        public override void SetTarget(Vector3 position)
-        {
-            _muzzlePoint.LookAt(position,transform.parent.up);
-            ClampMuzzleRotation();
-        }
-
-        public override void ResetTarget()
-        {
-            _muzzlePoint.rotation = transform.rotation;
         }
 
         public override void Fire()
@@ -151,29 +139,6 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
                 _beamParticle.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
             }
             _isfiring = false;
-        }
-
-        private void ClampMuzzleRotation()
-        {
-            Vector3 angle = _muzzlePoint.localEulerAngles;
-            float minAngle = _data.MinMuzzleAngle;
-            float maxAngle = _data.MaxMuzzleAngle;
-
-            angle.x = NormalizeAngle(angle.x);
-            angle.y = NormalizeAngle(angle.y);
-            angle.z = NormalizeAngle(angle.z);
-
-            angle.x = Mathf.Clamp(angle.x, minAngle, maxAngle);
-            angle.y = Mathf.Clamp(angle.y, minAngle, maxAngle);
-            angle.z = Mathf.Clamp(angle.z, minAngle, maxAngle);
-
-            _muzzlePoint.localEulerAngles = angle;
-        }
-
-        private float NormalizeAngle(float angle)
-        {
-            if (angle > 180f) angle -= 360f;
-            return angle;
         }
     }
 }

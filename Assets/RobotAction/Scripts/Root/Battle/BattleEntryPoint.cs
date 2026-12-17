@@ -18,7 +18,7 @@ namespace RobotAction.Root.Battle
         [SerializeField] private PlayerController _player;
         [SerializeField] private PlayerStatusHudView _playerStatusHudView;
         [SerializeField] private GameHudView _gameHudView;
-        [SerializeField] private LockOnHudView _lockOnHudView;
+        [SerializeField] private ReticleHudView _reticleHudView;
         [SerializeField] private BossController _bossController;
         [SerializeField] private InputActionReference _submitAction;
         [SerializeField] private AudioManager _audioManager;
@@ -58,7 +58,7 @@ namespace RobotAction.Root.Battle
             _batteFlowController.OnPlayerDied += HandlePlayerDied;
             _batteFlowController.OnBossDied += GameClearProcess;
 
-            _lockOnHudView.Initialized(_player.AutoLockSensor);
+            _reticleHudView.Initialize(_player.AutoLockSensor,_player.RightWeaponPartsHandler,_player.LeftWeaponPartsHandler);
             _gameHudView.SetKiilCount(_requiredKillCount,_batteFlowController.CurrentDiedEnemyCount);
 
             _enemyManager.Initialize(_batteFlowController);

@@ -6,7 +6,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
 {
     [RequireComponent(typeof(Rigidbody))]
     [RequireComponent(typeof(Collider))]
-    public abstract class WeaponPartBase : MonoBehaviour,IWeaponPart
+    public abstract class WeaponPartBase : MonoBehaviour, IWeaponPart
     {
         public event Action OnWeaponStatusChanged;
 
@@ -15,6 +15,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public float AttackRange { get; protected set; }
         public int RemainingUseCount { get; protected set; }
         public abstract int MaxUseCount { get; }
+        public abstract float AttackAngleCos { get; }
         protected abstract Transform AttackPoint { get; }//TODO: abstruct‰»
         public Vector3 AttackPointPosition => AttackPoint.position;
         public Vector3 AttackPointForward => AttackPoint.forward;
@@ -26,7 +27,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         private Rigidbody _rigidbody;
         private Collider _collider;
 
-        private void Awake()
+        protected virtual void Awake()
         {
             TryGetComponent(out _rigidbody);
             TryGetComponent(out _collider);

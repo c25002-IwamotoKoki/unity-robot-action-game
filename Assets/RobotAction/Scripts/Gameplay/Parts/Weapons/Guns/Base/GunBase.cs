@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace RobotAction.Gameplay.Parts.Weapons.Guns
@@ -6,14 +7,24 @@ namespace RobotAction.Gameplay.Parts.Weapons.Guns
     {
         [SerializeField] protected Transform _muzzlePoint;
 
+        public override float AttackAngleCos => _attackAngleCos;
         protected override Transform AttackPoint => _muzzlePoint;
         protected abstract GunData BaseData { get; }
         protected float FireRate => BaseData.FireRate;
-
         protected bool CanFire => RemainingUseCount > 0;
         protected bool _isFired;
 
         private float _fireRateTimer;
+        private float _attackAngleCos;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            //¶‰E‘ÎÌˆÈŠO‚É‚·‚é—\’è‚Í‚È‚¢‚½‚ßMinMax‚Ì‚Ç‚¿‚ç‚©‚ğ—p‚¢‚ÄCos‚É•ÏŠ·‚·‚é
+            float attackAngle = Mathf.Abs(BaseData.MaxMuzzleAngle);
+            _attackAngleCos = Mathf.Cos(attackAngle * Mathf.Deg2Rad);
+        }
 
         protected virtual void Update()
         {

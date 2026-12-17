@@ -11,6 +11,8 @@ namespace RobotAction.Gameplay.Parts.Weapons.Missiles
         [SerializeField] private MissileLauncherData _data;
         [SerializeField] private Transform _muzzlePoint;
 
+        //ロックオンさえ成立していれば当たる、つまり正面でとらえていればあたるためどこでも良いという意図で-1fで固定
+        public override float AttackAngleCos => -1f;
         protected override Transform AttackPoint => _muzzlePoint;
 
         private StackPool<MissileBullet> _bulletPool;

@@ -33,7 +33,6 @@ namespace RobotAction.UI.Sensor
         //左右の武器で射程圏内時のレティクルの色に違いを持たせる予定はないためひとつのみ
         [SerializeField] private Color _weaponInRangeReticleColor;
         [SerializeField] private float _reticleSmoothDamp;
-        [SerializeField, Range(0, 1)] private float _weaponInRangeDirectionThreshold;
 
         // ImageのfillAmount操作と毎フレームの座標更新を両立し、ネイティブ層へのアクセス負荷軽減のためのキャッシュ
         private RectTransform _targetHealthBarRect;
@@ -177,6 +176,7 @@ namespace RobotAction.UI.Sensor
         {
             IWeaponPartHandler handler = reticleSlot.OwnerHandler;
             float attackRange = handler.AttackRange;
+            float attackAngleCos = handler.AttackAngleCos;
 
             if (attackRange <= 0f) return false;
 
@@ -185,15 +185,11 @@ namespace RobotAction.UI.Sensor
 
             if (toTargetSqr > attackRange * attackRange) return false;
 
+            if (attackAngleCos <= -1f) return true;
+
             float dot = Vector3.Dot(handler.AttackPointForward,toTarget);
 
-            //銃口の正面ベクトルとターゲットの内積(cosθ >= threshold)を平方根を使わずに判定する
-            return 
-                dot >= 0f && 
-                dot * dot >=
-                _weaponInRangeDirectionThreshold *
-                _weaponInRangeDirectionThreshold * toTargetSqr;
-
+            return dot >= attackAngleCos * Mathf.Sqrt(toTargetSqr);
         }
 
         private void HideWeaponReticle(WeaponReticleSlot reticleSlot)

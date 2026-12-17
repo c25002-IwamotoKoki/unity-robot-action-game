@@ -16,7 +16,7 @@ namespace RobotAction.UI.Sensor
             public IWeaponPartHandler OwnerHandler;
             public Vector3 DampVelocity;
 
-            public WeaponReticleSlot(Image reticle,IWeaponPartHandler ownerHandler)
+            public WeaponReticleSlot(Image reticle, IWeaponPartHandler ownerHandler)
             {
                 Reticle = reticle;
                 Rect = reticle.rectTransform;
@@ -30,7 +30,10 @@ namespace RobotAction.UI.Sensor
         [SerializeField] private Image _rightWeaponReticle;
         [SerializeField] private Image _leftWeaponReticle;
         [SerializeField] private Camera _camera;
+        //左右の武器で射程圏内時のレティクルの色に違いを持たせる予定はないためひとつのみ
+        [SerializeField] private Color _weaponInRangeReticleColor;
         [SerializeField] private float _reticleSmoothDamp;
+        [SerializeField, Range(0, 1)] private float _weaponInRangeDirectionThreshold;
 
         // ImageのfillAmount操作と毎フレームの座標更新を両立し、ネイティブ層へのアクセス負荷軽減のためのキャッシュ
         private RectTransform _targetHealthBarRect;
@@ -39,48 +42,61 @@ namespace RobotAction.UI.Sensor
         private IAutoLockSensorStatus _autoLockSensorStatus;
         private Vector3 _dampVelocity;
         private Vector3 _targetHealthBarDampVelocity;
+        //左右の武器でデフォルトの色に違いを持たせる予定はないためひとつのみ
+        private Color _defaultWeaponReticleColor;
         private bool _isInitialized;
 
         private void Awake()
         {
             _targetHealthBarRect = _targetHealthBar.rectTransform;
+            //左右の武器でデフォルトの色に違いを持たせる予定はないためどちらか片方の初期状態をキャッシュ
+            _defaultWeaponReticleColor = _rightWeaponReticle.color;
         }
 
         private void LateUpdate()
         {
             if (!_isInitialized) return;
 
-            UpdateLockOnUI();
+            bool hasLockOn = _autoLockSensorStatus.IsActive && _autoLockSensorStatus.HasLockOnTarget;
+            Vector3 lockOnWorldPos = default;
+            Vector3 lockonScreenPos = OffScreenPosition;
+            bool isLockOnVisible = false;
 
-            UpdateWeaponReticle(_rightWeaponReticleSlot);
-            UpdateWeaponReticle(_leftWeaponReticleSlot);
+            if (hasLockOn)
+            {
+                lockOnWorldPos = _autoLockSensorStatus.CurrentLockOnPosition;
+                lockonScreenPos = _camera.WorldToScreenPoint(lockOnWorldPos);
+                isLockOnVisible = lockonScreenPos.z > 0f;
+                if (isLockOnVisible)
+                {
+                    lockonScreenPos.z = 0f;
+                }
+            }
+
+            UpdateLockOnUI(hasLockOn, lockOnWorldPos, lockonScreenPos, isLockOnVisible);
+
+            UpdateWeaponSlot(_rightWeaponReticleSlot, lockOnWorldPos, isLockOnVisible);
+            UpdateWeaponSlot(_leftWeaponReticleSlot, lockOnWorldPos, isLockOnVisible);
         }
 
-        private void UpdateLockOnUI()
+        private void UpdateLockOnUI(bool hasLockOn, Vector3 lockOnWorldPos, Vector3 lockOnScreenPos, bool isLockOnVisible)
         {
-
-            if (!_autoLockSensorStatus.IsActive || !_autoLockSensorStatus.HasLockOnTarget)
+            if (!hasLockOn || !isLockOnVisible)
             {
                 ResetLockOnReticle();
                 return;
             }
 
-            Vector3 targetPosition = _camera.WorldToScreenPoint(_autoLockSensorStatus.CurrentLockOnPosition);
-
-            if (targetPosition.z < 0) return;
-
-            targetPosition.z = 0f;
-
             _lockOnReticle.position = Vector3.SmoothDamp(
                 _lockOnReticle.position,
-                targetPosition,
+                lockOnScreenPos,
                 ref _dampVelocity,
                 _reticleSmoothDamp
             );
 
             //ここからHealthBar関連
             Vector3 healthBarTargetPosition = _camera.WorldToScreenPoint(
-                _autoLockSensorStatus.CurrentLockOnPosition +
+                lockOnWorldPos +
                 _autoLockSensorStatus.TargetHealthBarOffset
             );
 
@@ -103,12 +119,31 @@ namespace RobotAction.UI.Sensor
             _targetHealthBarDampVelocity = Vector3.zero;
         }
 
+        private void UpdateWeaponSlot(
+            WeaponReticleSlot reticleSlot,
+            Vector3 targetWorldPos,
+            bool isLockOnVisible
+        )
+        {
+            if(isLockOnVisible && IsInRangeWeapon(reticleSlot,targetWorldPos))
+            {
+                reticleSlot.Rect.position = _lockOnReticle.position;
+                reticleSlot.Reticle.color = _weaponInRangeReticleColor;
+                reticleSlot.DampVelocity = Vector3.zero;
+                return;
+            }
+
+            UpdateWeaponReticle(reticleSlot);
+        }
+
         private void UpdateWeaponReticle(WeaponReticleSlot reticleSlot)
         {
+            reticleSlot.Reticle.color = _defaultWeaponReticleColor;
+
             IWeaponPartHandler handler = reticleSlot.OwnerHandler;
             RectTransform rect = reticleSlot.Rect;
 
-            if(handler.AttackRange == 0f)
+            if (handler.AttackRange <= 0f)
             {
                 HideWeaponReticle(reticleSlot);
                 return;
@@ -135,7 +170,30 @@ namespace RobotAction.UI.Sensor
                 return;
             }
 
-            rect.position = Vector3.SmoothDamp(rect.position,targetPos,ref reticleSlot.DampVelocity,_reticleSmoothDamp);
+            rect.position = Vector3.SmoothDamp(rect.position, targetPos, ref reticleSlot.DampVelocity, _reticleSmoothDamp);
+        }
+
+        private bool IsInRangeWeapon(WeaponReticleSlot reticleSlot,Vector3 lockOnWorldPos)
+        {
+            IWeaponPartHandler handler = reticleSlot.OwnerHandler;
+            float attackRange = handler.AttackRange;
+
+            if (attackRange <= 0f) return false;
+
+            Vector3 toTarget = lockOnWorldPos - handler.AttackPointPosition;
+            float toTargetSqr = toTarget.sqrMagnitude;
+
+            if (toTargetSqr > attackRange * attackRange) return false;
+
+            float dot = Vector3.Dot(handler.AttackPointForward,toTarget);
+
+            //銃口の正面ベクトルとターゲットの内積(cosθ >= threshold)を平方根を使わずに判定する
+            return 
+                dot >= 0f && 
+                dot * dot >=
+                _weaponInRangeDirectionThreshold *
+                _weaponInRangeDirectionThreshold * toTargetSqr;
+
         }
 
         private void HideWeaponReticle(WeaponReticleSlot reticleSlot)

@@ -15,6 +15,9 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public int RemainingUseCount => CurrentPart?.RemainingUseCount ?? default;
         public int MaxUseCount => CurrentPart?.MaxUseCount ?? default;
         public float AttackRange => CurrentPart?.AttackRange ?? default;
+        public float AttackAngleCos => CurrentPart?.AttackAngleCos ?? default;
+        public Vector3 AttackPointPosition => CurrentPart?.AttackPointPosition ?? Vector3.zero;
+        public Vector3 AttackPointForward => CurrentPart?.AttackPointForward ?? Vector3.forward;
 
         [SerializeField] private float _weaponSearchRange;
         [SerializeField, Min(1)] private int _maxWeaponSearch;

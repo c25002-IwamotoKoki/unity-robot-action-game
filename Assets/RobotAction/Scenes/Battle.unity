@@ -29022,6 +29022,9 @@ MonoBehaviour:
   _cameraFollowPoint: {fileID: 5059895571547493676}
   _rightHandBone: {fileID: 9007698003699684609}
   _leftHandBone: {fileID: 883199105542678212}
+  _modelControllerData: {fileID: 11400000, guid: a652c2d3868870d4fb9ed4f356e62fb6, type: 2}
+  _rightWingJoint: {fileID: 7774865291697037519}
+  _leftWingJoint: {fileID: 1762019624156843365}
   _maxHealth: 10000
 --- !u!1 &2841534101054748980
 GameObject:

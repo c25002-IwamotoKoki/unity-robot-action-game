@@ -9,6 +9,7 @@ using System;
 using UnityEngine;
 using RobotAction.Gameplay.Player.Camera;
 using RobotAction.Gameplay.Player.WeaponAim;
+using RobotAction.Gameplay.Player.Model;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -34,6 +35,9 @@ namespace RobotAction.Gameplay.Player
         [SerializeField] private Transform _cameraFollowPoint;
         [SerializeField] private Transform _rightHandBone;
         [SerializeField] private Transform _leftHandBone;
+        [SerializeField] private PlayerModelControllerData _modelControllerData;
+        [SerializeField] private Transform _rightWingJoint;
+        [SerializeField] private Transform _leftWingJoint;
         [SerializeField] private float _maxHealth;
 
         public float MaxHealth => _maxHealth;
@@ -52,6 +56,7 @@ namespace RobotAction.Gameplay.Player
         private PlayerLookController _lookController;
         private PlayerCameraFollowController _cameraFollowController;
         private PlayerWeaponAimController _weaponAimController;
+        private PlayerModelController _modelController;
         private int _selectTargetNum;
         private bool _isRightAttacking;
         private bool _isLeftAttacking;
@@ -81,6 +86,8 @@ namespace RobotAction.Gameplay.Player
                 _rightHandBone,
                 _leftHandBone
             );
+
+            _modelController = new(_modelControllerData,_rightWingJoint,_leftWingJoint);
         }
 
         private void OnEnable()
@@ -157,6 +164,9 @@ namespace RobotAction.Gameplay.Player
             _lookController.UpdateYawRotation(lookInput.x,deltaTime,isMouseLook);
 
             _weaponAimController.LateTick(lookInput.y,deltaTime,isMouseLook);
+
+            //vectro2.yÇÕê≥ñ ÅAå„ÇÎÇ…êiÇÒÇ≈Ç¢ÇÈÇ∆Ç›Ç»Ç∑
+            _modelController.LateTick(moveDrirectionZ:rawInput.y,deltaTime);
         }
 
         private void OnDisable()

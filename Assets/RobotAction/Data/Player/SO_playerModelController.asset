@@ -15,8 +15,8 @@ MonoBehaviour:
   _wingPitchAmount: 55
   _wingPitchSpeed: 165
   _wingResetSpeed: 110
-  _rootMaxRot: 15
-  _rootMinRot: -15
+  _rootMaxRot: 25
+  _rootMinRot: -25
   _rootPitchSpeed: 45
   _rootGroundCheckDistance: 5
   _rootGroundCheckLayer:

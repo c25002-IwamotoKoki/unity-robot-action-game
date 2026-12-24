@@ -38,6 +38,7 @@ namespace RobotAction.Gameplay.Player
         [SerializeField] private PlayerModelControllerData _modelControllerData;
         [SerializeField] private Transform _rightWingJoint;
         [SerializeField] private Transform _leftWingJoint;
+        [SerializeField] private Transform _modelRoot;
         [SerializeField] private float _maxHealth;
 
         public float MaxHealth => _maxHealth;
@@ -87,7 +88,7 @@ namespace RobotAction.Gameplay.Player
                 _leftHandBone
             );
 
-            _modelController = new(_modelControllerData,_rightWingJoint,_leftWingJoint);
+            _modelController = new(_modelControllerData,_rightWingJoint,_leftWingJoint,_modelRoot);
         }
 
         private void OnEnable()
@@ -166,7 +167,7 @@ namespace RobotAction.Gameplay.Player
             _weaponAimController.LateTick(lookInput.y,deltaTime,isMouseLook);
 
             //vectro2.yÇÕê≥ñ ÅAå„ÇÎÇ…êiÇÒÇ≈Ç¢ÇÈÇ∆Ç›Ç»Ç∑
-            _modelController.LateTick(moveDrirectionZ:rawInput.y,deltaTime);
+            _modelController.LateTick(moveDrirectionZ:rawInput.y,lookInput.y,deltaTime,isMouseLook);
         }
 
         private void OnDisable()

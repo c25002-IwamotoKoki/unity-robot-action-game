@@ -1232,6 +1232,38 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &413052812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 413052813}
+  m_Layer: 7
+  m_Name: ModelRootPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &413052813
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413052812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 4.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8633156878186367647}
+  m_Father: {fileID: 794221123743486936}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &427804936
 GameObject:
   m_ObjectHideFlags: 0
@@ -14085,7 +14117,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5059895571547493676}
-  - {fileID: 8633156878186367647}
+  - {fileID: 413052813}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &800924828032509829
@@ -29022,6 +29054,10 @@ MonoBehaviour:
   _cameraFollowPoint: {fileID: 5059895571547493676}
   _rightHandBone: {fileID: 9007698003699684609}
   _leftHandBone: {fileID: 883199105542678212}
+  _modelControllerData: {fileID: 11400000, guid: a652c2d3868870d4fb9ed4f356e62fb6, type: 2}
+  _rightWingJoint: {fileID: 7774865291697037519}
+  _leftWingJoint: {fileID: 1762019624156843365}
+  _modelRoot: {fileID: 413052813}
   _maxHealth: 10000
 --- !u!1 &2841534101054748980
 GameObject:
@@ -68707,13 +68743,13 @@ Transform:
   m_GameObject: {fileID: 3536068057150989253}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -4.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8083610250540561915}
   - {fileID: 5450141357777662464}
-  m_Father: {fileID: 794221123743486936}
+  m_Father: {fileID: 413052813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &8638843899812154632
 MeshRenderer:

@@ -45,7 +45,18 @@ namespace RobotAction.Gameplay.RobotBuild
             }
 
             var energyCore = new EnergyCore(_energyCoreData);
-            IPlayerMover mover = new PlayerMover(_player.transform, _data, playerRigidbody, energyCore);
+
+            var playerMoveStats = new PlayerMoveStats(
+                moveSpeed:_data.MoveSpeed,
+                defaultMaxSpeed:_data.DefaultMaxSpeed,
+                moveEnergyCost:_data.MoveEnergyCost,
+                boostSpeed: _data.BoostSpeed,
+                boostEnergyCost: _data.BoostEnergyCost,
+                boostMaxSpeed: _data.BoostMaxSpeed,
+                maxSpeedDeceleration: _data.MaxSpeedDeceleration
+            ); 
+
+            IPlayerMover mover = new PlayerMover(_player.transform, playerMoveStats, playerRigidbody, energyCore);
 
             _player.Initialize(mover, energyCore);
 

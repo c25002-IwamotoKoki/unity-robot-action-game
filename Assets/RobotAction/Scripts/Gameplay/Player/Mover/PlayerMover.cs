@@ -1,9 +1,10 @@
+using RobotAction.Core.Player;
 using RobotAction.Gameplay.Energy;
 using UnityEngine;
 
 namespace RobotAction.Gameplay.Player.Mover
 {
-    public class PlayerMover
+    public class PlayerMover : IPlayerMover
     {
         private const float DeadZoneSqr = 0.01f;
 

@@ -10,6 +10,7 @@ using UnityEngine;
 using RobotAction.Gameplay.Player.Camera;
 using RobotAction.Gameplay.Player.WeaponAim;
 using RobotAction.Gameplay.Player.Model;
+using RobotAction.Core.Player;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -51,7 +52,7 @@ namespace RobotAction.Gameplay.Player
 
         private PlayerInputReader _inputReader;
         private TargetBuffer _targetBuffer;
-        private PlayerMover _mover;
+        private IPlayerMover _mover;
         private EnergyCore _energyCore;
         private AutoLockSensor _autoLockSensor;
         private PlayerLookController _lookController;

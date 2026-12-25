@@ -19,13 +19,25 @@ namespace RobotAction.Gameplay.RobotBuild
         [SerializeField] private PlayerMoverData _data;
         [SerializeField] private EnergyCoreData _energyCoreData;
 
+#if UNITY_EDITOR
+        [SerializeField] private bool _isSkipWeaponEquip;
+#endif
+
         private void Start()
         {
-            var assemblyInfo = CrossSceneRobotSession.CurrentAssemblyInfo;
+            //BattleScene以外での検証をする際武器の装備に依存させないためのガードの流れ
+            var shouldEquipWeapon = true;
+#if UNITY_EDITOR
+            shouldEquipWeapon = !_isSkipWeaponEquip;
+#endif
+            if(shouldEquipWeapon)
+            {
+                var assemblyInfo = CrossSceneRobotSession.CurrentAssemblyInfo;
 
-            EquipWeapon(assemblyInfo.RightWeaponPartId,_player.RightWeaponPartsHandler);
-            EquipWeapon(assemblyInfo.LeftWeaponPartId, _player.LeftWeaponPartsHandler);
-
+                EquipWeapon(assemblyInfo.RightWeaponPartId, _player.RightWeaponPartsHandler);
+                EquipWeapon(assemblyInfo.LeftWeaponPartId, _player.LeftWeaponPartsHandler);
+            }
+       
             if (!_player.TryGetComponent(out Rigidbody playerRigidbody))
             {
                 Debug.LogError("[RobotBuild]: PlayerにRigidbodyがありません。");

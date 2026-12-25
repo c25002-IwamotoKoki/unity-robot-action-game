@@ -16,7 +16,7 @@ namespace RobotAction.Gameplay.RobotBuild
     {
         [SerializeField] private WeaponPartCatalog _weaponCatalog;
         [SerializeField] private PlayerController _player;
-        [SerializeField] private PlayerMoverData _data;
+        [SerializeField] private PlayerMoverData _playerMoverData;
         [SerializeField] private EnergyCoreData _energyCoreData;
 
 #if UNITY_EDITOR
@@ -47,13 +47,13 @@ namespace RobotAction.Gameplay.RobotBuild
             var energyCore = new EnergyCore(_energyCoreData);
 
             var playerMoveStats = new PlayerMoveStats(
-                moveSpeed:_data.MoveSpeed,
-                defaultMaxSpeed:_data.DefaultMaxSpeed,
-                moveEnergyCost:_data.MoveEnergyCost,
-                boostSpeed: _data.BoostSpeed,
-                boostEnergyCost: _data.BoostEnergyCost,
-                boostMaxSpeed: _data.BoostMaxSpeed,
-                maxSpeedDeceleration: _data.MaxSpeedDeceleration
+                moveSpeed:_playerMoverData.MoveSpeed,
+                defaultMaxSpeed:_playerMoverData.DefaultMaxSpeed,
+                moveEnergyCost:_playerMoverData.MoveEnergyCost,
+                boostSpeed: _playerMoverData.BoostSpeed,
+                boostEnergyCost: _playerMoverData.BoostEnergyCost,
+                boostMaxSpeed: _playerMoverData.BoostMaxSpeed,
+                maxSpeedDeceleration: _playerMoverData.MaxSpeedDeceleration
             ); 
 
             IPlayerMover mover = new PlayerMover(_player.transform, playerMoveStats, playerRigidbody, energyCore);

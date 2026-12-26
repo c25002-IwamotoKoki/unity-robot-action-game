@@ -11,7 +11,7 @@ namespace RobotAction.Gameplay.RobotBuild
 {
     public class RobotBuildEntryPoint : MonoBehaviour
     {
-        [SerializeField] private WeaponPartSelector _weaponPartSelector;
+        [SerializeField] private PartSelector _partSelector;
         [SerializeField] private InputActionReference _readyAction;
 
         private string _currentRightWeaponId;
@@ -21,19 +21,19 @@ namespace RobotAction.Gameplay.RobotBuild
         {
             EnableAction(_readyAction,HandleReady);
 
-            _weaponPartSelector.OnSubmittedId += HandleWeaponSelected;
+            _partSelector.OnSubmittedId += HandlePartSelected;
         }
 
         private void OnDisable()
         {
             DisableAction(_readyAction,HandleReady);
 
-            _weaponPartSelector.OnSubmittedId -= HandleWeaponSelected;
+            _partSelector.OnSubmittedId -= HandlePartSelected;
         }
 
-        private void HandleWeaponSelected(string id,WeaponPartSlot slot)
+        private void HandlePartSelected(string id,RobotPartSlot slot)
         {
-            if(slot == WeaponPartSlot.Right)
+            if(slot == RobotPartSlot.RightWeapon)
             {
                 _currentRightWeaponId = id;
             }

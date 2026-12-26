@@ -12,7 +12,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public event Action<WeaponPartSlot> OnSlotChanged;
         public event Action OnSubmitted;
         public event Action OnCanceled;
-        public event Action<RobotAssemblyInfo> OnAllSubmitted;
+        public event Action<string,WeaponPartSlot> OnSubmittedId;
 
         [SerializeField] private WeaponPartCatalog _catalog;
         [SerializeField] private InputActionReference _toggleSlotAction;
@@ -24,8 +24,6 @@ namespace RobotAction.Gameplay.Parts.Weapons
         private WeaponPartSlot _currentSlot;
         private int _currentRightSelectIndex;
         private int _currentLeftSelectIndex;
-        private string _currentRightId;
-        private string _currentLeftId;
         private bool _isRightSubmitted;
         private bool _isLeftSubmitted;
 
@@ -67,22 +65,17 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         private void SubmitCurrentSlot()
         {
-            if(_isRightSubmitted && _isLeftSubmitted)
-            {
-                var robotAssemblyInfo = new RobotAssemblyInfo(_currentRightId, _currentLeftId);
-
-                OnAllSubmitted?.Invoke(robotAssemblyInfo);
-            }
+            string id;
 
             switch (_currentSlot)
             {
                 case WeaponPartSlot.Right:
-                    _currentRightId = _catalog.GetIdByIndex(_currentRightSelectIndex);
+                    id = _catalog.GetIdByIndex(_currentRightSelectIndex);
                     _isRightSubmitted = true;
                     break;
 
                 case WeaponPartSlot.Left:
-                    _currentLeftId = _catalog.GetIdByIndex(_currentLeftSelectIndex);
+                    id = _catalog.GetIdByIndex(_currentLeftSelectIndex);
                     _isLeftSubmitted = true;
                     break;
 
@@ -91,6 +84,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
             }
 
+            OnSubmittedId?.Invoke(id,_currentSlot);
             OnSubmitted?.Invoke();
         }
 

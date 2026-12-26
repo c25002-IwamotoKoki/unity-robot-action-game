@@ -584,6 +584,15 @@ namespace RobotAction.Gameplay.Player
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Ready"",
+                    ""type"": ""Button"",
+                    ""id"": ""67b011d4-b17d-460c-8e52-cf19b7d6b565"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -696,6 +705,28 @@ namespace RobotAction.Gameplay.Player
                     ""action"": ""Cancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d1728f74-b169-4b62-8522-37425b652434"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ready"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1e76d377-e4a7-49e9-b57c-8df1144b20c3"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Ready"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -751,6 +782,7 @@ namespace RobotAction.Gameplay.Player
             m_Garage_SwitchPrevious = m_Garage.FindAction("SwitchPrevious", throwIfNotFound: true);
             m_Garage_Submit = m_Garage.FindAction("Submit", throwIfNotFound: true);
             m_Garage_Cancel = m_Garage.FindAction("Cancel", throwIfNotFound: true);
+            m_Garage_Ready = m_Garage.FindAction("Ready", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
@@ -1058,6 +1090,7 @@ namespace RobotAction.Gameplay.Player
         private readonly InputAction m_Garage_SwitchPrevious;
         private readonly InputAction m_Garage_Submit;
         private readonly InputAction m_Garage_Cancel;
+        private readonly InputAction m_Garage_Ready;
         /// <summary>
         /// Provides access to input actions defined in input action map "Garage".
         /// </summary>
@@ -1089,6 +1122,10 @@ namespace RobotAction.Gameplay.Player
             /// Provides access to the underlying input action "Garage/Cancel".
             /// </summary>
             public InputAction @Cancel => m_Wrapper.m_Garage_Cancel;
+            /// <summary>
+            /// Provides access to the underlying input action "Garage/Ready".
+            /// </summary>
+            public InputAction @Ready => m_Wrapper.m_Garage_Ready;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1130,6 +1167,9 @@ namespace RobotAction.Gameplay.Player
                 @Cancel.started += instance.OnCancel;
                 @Cancel.performed += instance.OnCancel;
                 @Cancel.canceled += instance.OnCancel;
+                @Ready.started += instance.OnReady;
+                @Ready.performed += instance.OnReady;
+                @Ready.canceled += instance.OnReady;
             }
 
             /// <summary>
@@ -1156,6 +1196,9 @@ namespace RobotAction.Gameplay.Player
                 @Cancel.started -= instance.OnCancel;
                 @Cancel.performed -= instance.OnCancel;
                 @Cancel.canceled -= instance.OnCancel;
+                @Ready.started -= instance.OnReady;
+                @Ready.performed -= instance.OnReady;
+                @Ready.canceled -= instance.OnReady;
             }
 
             /// <summary>
@@ -1419,6 +1462,13 @@ namespace RobotAction.Gameplay.Player
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnCancel(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Ready" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnReady(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

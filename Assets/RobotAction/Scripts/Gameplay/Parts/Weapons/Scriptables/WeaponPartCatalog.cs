@@ -5,7 +5,7 @@ using UnityEngine;
 namespace RobotAction.Gameplay.Parts.Weapons.Scriptables
 {
     [CreateAssetMenu(fileName = "WeaponPartsCatalog", menuName = "Robot/WeaponPartsCatalog")]
-    public sealed class WeaponPartCatalog : ScriptableObject
+    public sealed class WeaponPartCatalog : ScriptableObject,IRobotPartCatalog
     {
         [SerializeField] private WeaponPartData[] _data;
 
@@ -56,6 +56,11 @@ namespace RobotAction.Gameplay.Parts.Weapons.Scriptables
         }
 
         public WeaponPartData GetByIndex(int index)
+        {
+            return _data[index];
+        }
+
+        public IRobotPartData GetDataByIndex(int index)
         {
             return _data[index];
         }

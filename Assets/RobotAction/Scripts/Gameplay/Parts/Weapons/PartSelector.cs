@@ -8,11 +8,27 @@ namespace RobotAction.Gameplay.Parts.Weapons
 {
     public class PartSelector : MonoBehaviour
     {
+        private struct SlotState
+        {
+            public RobotPartSlot Value { get; }
+            public IRobotPartCatalog Catalog { get; }
+            public int CurrentSelectIndex;
+            public bool IsSubmitted;
+
+            public SlotState(RobotPartSlot value, IRobotPartCatalog catalog, int currentSelectIndex = 0, bool isSubmitted = false)
+            {
+                Value = value;
+                Catalog = catalog;
+                CurrentSelectIndex = currentSelectIndex;
+                IsSubmitted = isSubmitted;
+            }
+        }
+
         public event Action<IWeaponPartData> OnSelected;
         public event Action<RobotPartSlot> OnSlotChanged;
         public event Action OnSubmitted;
         public event Action OnCanceled;
-        public event Action<string,RobotPartSlot> OnSubmittedId;
+        public event Action<string, RobotPartSlot> OnSubmittedId;
 
         [SerializeField] private WeaponPartCatalog _weaponCatalog;
         [SerializeField] private InputActionReference _toggleSlotAction;
@@ -21,15 +37,17 @@ namespace RobotAction.Gameplay.Parts.Weapons
         [SerializeField] private InputActionReference _switchPreviousAction;
         [SerializeField] private InputActionReference _cancelAction;
 
-        private RobotPartSlot _currentSlot;
-        private int _currentRightSelectIndex;
-        private int _currentLeftSelectIndex;
-        private bool _isRightSubmitted;
-        private bool _isLeftSubmitted;
+        private SlotState[] _slots;
+        private int _currentSlotIndex;
 
         public void Awake()
         {
             _weaponCatalog.SetupDictionary();
+            _slots = new[]
+            {
+                new SlotState(RobotPartSlot.RightWeapon,_weaponCatalog),
+                new SlotState(RobotPartSlot.LeftWeapon,_weaponCatalog)
+            };
         }
 
         private void Start()
@@ -55,7 +73,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
             DisableAction(_toggleSlotAction, HandleToggle);
             DisableAction(_switchNextAction, HandleSwitchNext);
             DisableAction(_switchPreviousAction, HandleSwitchPrevious);
-            DisableAction(_cancelAction,HandleCancel);
+            DisableAction(_cancelAction, HandleCancel);
         }
 
         private void HandleSubmit(InputAction.CallbackContext context)
@@ -67,35 +85,25 @@ namespace RobotAction.Gameplay.Parts.Weapons
         {
             string id;
 
-            switch (_currentSlot)
+            switch (_slots[_currentSlotIndex].Value)
             {
                 case RobotPartSlot.RightWeapon:
-                    id = _weaponCatalog.GetIdByIndex(_currentRightSelectIndex);
-                    _isRightSubmitted = true;
+                    id = _weaponCatalog.GetIdByIndex(_slots[_currentSlotIndex].CurrentSelectIndex);
+                    _slots[_currentSlotIndex].IsSubmitted = true;
                     break;
 
                 case RobotPartSlot.LeftWeapon:
-                    id = _weaponCatalog.GetIdByIndex(_currentLeftSelectIndex);
-                    _isLeftSubmitted = true;
+                    id = _weaponCatalog.GetIdByIndex(_slots[_currentSlotIndex].CurrentSelectIndex);
+                    _slots[_currentSlotIndex].IsSubmitted = true;
                     break;
 
                 default:
-                    throw new ArgumentOutOfRangeException(nameof(_currentSlot), _currentSlot, "ñ¢íËã`ÇÃílÇ™ì¸ÇËÇ‹ÇµÇΩ");
+                    throw new ArgumentOutOfRangeException($"{_slots[_currentSlotIndex].Value}ì‡Ç…ñ¢íËã`ÇÃílÇ™ì¸ÇËÇ‹ÇµÇΩ");
 
             }
 
-            OnSubmittedId?.Invoke(id,_currentSlot);
+            OnSubmittedId?.Invoke(id, _slots[_currentSlotIndex].Value);
             OnSubmitted?.Invoke();
-        }
-
-        private bool IsCurrentSlotSubmitted()
-        {
-            return _currentSlot switch
-            {
-                RobotPartSlot.RightWeapon => _isRightSubmitted,
-                RobotPartSlot.LeftWeapon => _isLeftSubmitted,
-                _ => throw new ArgumentOutOfRangeException(nameof(_currentSlot), _currentSlot, null),
-            };
         }
 
         private void HandleCancel(InputAction.CallbackContext context)
@@ -105,21 +113,12 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         private void CancelCurrentSlot()
         {
-            if (!IsCurrentSlotSubmitted())
+            if (!_slots[_currentSlotIndex].IsSubmitted)
             {
                 return;
             }
 
-            switch (_currentSlot)
-            {
-                case RobotPartSlot.RightWeapon:
-                    _isRightSubmitted = false;
-                    break;
-
-                    case RobotPartSlot.LeftWeapon:
-                    _isLeftSubmitted = false;
-                    break;
-            }
+            _slots[_currentSlotIndex].IsSubmitted = false;
 
             OnCanceled?.Invoke();
         }
@@ -131,60 +130,63 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
         private void ToggleSlot()
         {
-            _currentSlot = (_currentSlot == RobotPartSlot.RightWeapon)
-                 ? RobotPartSlot.LeftWeapon
-                 : RobotPartSlot.RightWeapon;
+            //èzä¬éÆÇ≈ëIëÅBåªíiäKÇ≈ÇÕToggleÇ»ÇΩÇﬂ+1å≈íË
+            _currentSlotIndex = (_currentSlotIndex + 1) % _slots.Length;
 
-            OnSlotChanged?.Invoke(_currentSlot);
+            OnSlotChanged?.Invoke(_slots[_currentSlotIndex].Value);
         }
 
         private void SelectCurrentSlotNext()
         {
-            if (IsCurrentSlotSubmitted())
+            if (_slots[_currentSlotIndex].IsSubmitted)
             {
                 return;
             }
 
-            switch (_currentSlot)
+
+            int catalogIndex = _slots[_currentSlotIndex].CurrentSelectIndex + 1;
+            int count = _slots[_currentSlotIndex].Catalog.Count();
+            catalogIndex %= count;
+            _slots[_currentSlotIndex].CurrentSelectIndex = catalogIndex;
+
+
+            //ïœçXÇPresenterÇ‹Ç≈îgãyÇ≥ÇπÇ»Ç¢ÇΩÇﬂÇÃàÍéûìIÇ»ê›åvs
+            switch (_slots[_currentSlotIndex].Value)
             {
                 case RobotPartSlot.RightWeapon:
-                    _currentRightSelectIndex++;
-                    _currentRightSelectIndex %= _weaponCatalog.Count();
-                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_currentRightSelectIndex));
+                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_slots[_currentSlotIndex].CurrentSelectIndex));
                     break;
 
                 case RobotPartSlot.LeftWeapon:
-                    _currentLeftSelectIndex++;
-                    _currentLeftSelectIndex %= _weaponCatalog.Count();
-                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_currentLeftSelectIndex));
+                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_slots[_currentSlotIndex].CurrentSelectIndex));
                     break;
             }
         }
 
         private void SelectCurrentSlotPrevious()
         {
-            if (IsCurrentSlotSubmitted())
+            if (_slots[_currentSlotIndex].IsSubmitted)
             {
                 return;
             }
 
-            //èzä¬éÆ
-            switch (_currentSlot)
+            int catalogIndex = _slots[_currentSlotIndex].CurrentSelectIndex - 1;
+            int count = _slots[_currentSlotIndex].Catalog.Count();
+            catalogIndex = (catalogIndex + count) % count;
+            _slots[_currentSlotIndex].CurrentSelectIndex = catalogIndex;
+
+            //ïœçXÇPresenterÇ‹Ç≈îgãyÇ≥ÇπÇ»Ç¢ÇΩÇﬂÇÃàÍéûìIÇ»ê›åv
+            switch (_slots[_currentSlotIndex].Value)
             {
                 case RobotPartSlot.RightWeapon:
-                    _currentRightSelectIndex--;
-                    _currentRightSelectIndex = (_currentRightSelectIndex + _weaponCatalog.Count()) % _weaponCatalog.Count();
-                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_currentRightSelectIndex));
+                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_slots[_currentSlotIndex].CurrentSelectIndex));
                     break;
 
                 case RobotPartSlot.LeftWeapon:
-                    _currentLeftSelectIndex--;
-                    _currentLeftSelectIndex = (_currentLeftSelectIndex + _weaponCatalog.Count()) % _weaponCatalog.Count();
-                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_currentLeftSelectIndex));
+                    OnSelected?.Invoke(_weaponCatalog.GetByIndex(_slots[_currentSlotIndex].CurrentSelectIndex));
                     break;
             }
         }
-
 
         private void HandleSwitchNext(InputAction.CallbackContext context)
         {

@@ -509,6 +509,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartSelector
   _weaponCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
+  _moverCatalog: {fileID: 11400000, guid: 718f927fd4581a7438ebd9435be3077a, type: 2}
   _toggleSlotAction: {fileID: 8952413179347553744, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
   _submitWeaponAction: {fileID: -1763927073060513457, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
   _switchNextAction: {fileID: -1123759290947837586, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}

@@ -6,10 +6,10 @@ namespace RobotAction.UI.Weapon
 {
     public sealed class WeaponPartHudPresenter : MonoBehaviour
     {
-        [SerializeField] private WeaponPartSelector _selector;
+        [SerializeField] private PartSelector _selector;
         [SerializeField] private WeaponPartHudView _hubView;
 
-        private WeaponPartSlot _currentSlot;
+        private RobotPartSlot _currentSlot;
 
         private void OnEnable()
         {
@@ -31,27 +31,27 @@ namespace RobotAction.UI.Weapon
         {
             switch (_currentSlot)
             {
-                case WeaponPartSlot.Right:
+                case RobotPartSlot.RightWeapon:
                     _hubView.SetRightWeapon(data.Sprite, data.Name);
                     return;
 
-                case WeaponPartSlot.Left:
+                case RobotPartSlot.LeftWeapon:
                     _hubView.SetLeftWeapon(data.Sprite, data.Name);
                     return;
             }
         }
 
-        private void HandleToggleSlot(WeaponPartSlot slot)
+        private void HandleToggleSlot(RobotPartSlot slot)
         {
             _currentSlot = slot;
 
             switch (_currentSlot)
             {
-                case WeaponPartSlot.Right:
+                case RobotPartSlot.RightWeapon:
                     _hubView.SetRightWeaponHighlight();
                     return;
 
-                case WeaponPartSlot.Left:
+                case RobotPartSlot.LeftWeapon:
                     _hubView.SetLeftWeaponHighlight();
                     return;
             }
@@ -61,11 +61,11 @@ namespace RobotAction.UI.Weapon
         {
             switch (_currentSlot)
             {
-                case WeaponPartSlot.Right:
+                case RobotPartSlot.RightWeapon:
                     _hubView.SetRightSubmitted();
                     return;
 
-                case WeaponPartSlot.Left:
+                case RobotPartSlot.LeftWeapon:
                     _hubView.SetLeftSubmitted();
                     return;
             }
@@ -75,11 +75,11 @@ namespace RobotAction.UI.Weapon
         {
             switch (_currentSlot)
             {
-                case WeaponPartSlot.Right:
+                case RobotPartSlot.RightWeapon:
                     _hubView.SetRightUnsubmitted();
                     return;
 
-                case WeaponPartSlot.Left:
+                case RobotPartSlot.LeftWeapon:
                     _hubView.SetLeftUnsubmitted();
                     return;
             }

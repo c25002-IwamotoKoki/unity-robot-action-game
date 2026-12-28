@@ -2,7 +2,6 @@ using RobotAction.Core;
 using RobotAction.Gameplay.Combat;
 using RobotAction.Gameplay.Energy;
 using RobotAction.Gameplay.Parts.Weapons;
-using RobotAction.Gameplay.Player.Mover;
 using RobotAction.Gameplay.Player.Look;
 using RobotAction.Gameplay.Sensors;
 using System;
@@ -10,6 +9,7 @@ using UnityEngine;
 using RobotAction.Gameplay.Player.Camera;
 using RobotAction.Gameplay.Player.WeaponAim;
 using RobotAction.Gameplay.Player.Model;
+using RobotAction.Core.Player;
 
 namespace RobotAction.Gameplay.Player
 {
@@ -24,8 +24,6 @@ namespace RobotAction.Gameplay.Player
             remove => _energyCore.OnEnergyChanged -= value;
         }
 
-        [SerializeField] private PlayerMoverData _playerMoverData;
-        [SerializeField] private EnergyCoreData _energyCoreData;
         [SerializeField] private AutoLockSensorData _autoLockSensorData;
         [SerializeField] private PlayerLookData _lookData;
         [SerializeField] private WeaponPartHandler _rightWeaponHandler;
@@ -51,7 +49,7 @@ namespace RobotAction.Gameplay.Player
 
         private PlayerInputReader _inputReader;
         private TargetBuffer _targetBuffer;
-        private PlayerMover _mover;
+        private IPlayerMover _mover;
         private EnergyCore _energyCore;
         private AutoLockSensor _autoLockSensor;
         private PlayerLookController _lookController;
@@ -68,11 +66,6 @@ namespace RobotAction.Gameplay.Player
             _inputReader = new PlayerInputReader();
 
             CurrentHealth = _maxHealth;
-
-            _energyCore = new EnergyCore(_energyCoreData);
-
-            TryGetComponent(out Rigidbody rigidbody);
-            _mover = new PlayerMover(owner: transform, _playerMoverData, rigidbody, _energyCore);
 
             _targetBuffer = new TargetBuffer(_autoLockSensorData.MaxSearch);
             _autoLockSensor = new(transform, _autoLockSensorData, _targetBuffer);
@@ -293,6 +286,12 @@ namespace RobotAction.Gameplay.Player
 
                 _targetBuffer.SetCurrentTargetByIndex(_selectTargetNum);
             }
+        }
+
+        public void Initialize(IPlayerMover mover,EnergyCore energyCore)
+        {
+            _mover = mover;
+            _energyCore = energyCore;
         }
     }
 }

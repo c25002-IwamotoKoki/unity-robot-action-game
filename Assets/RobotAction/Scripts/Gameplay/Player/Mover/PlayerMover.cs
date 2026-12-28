@@ -1,14 +1,15 @@
+using RobotAction.Core.Player;
 using RobotAction.Gameplay.Energy;
 using UnityEngine;
 
 namespace RobotAction.Gameplay.Player.Mover
 {
-    public class PlayerMover
+    public class PlayerMover : IPlayerMover
     {
         private const float DeadZoneSqr = 0.01f;
 
         private readonly Transform _owner;
-        private readonly PlayerMoverData _data;
+        private readonly PlayerMoveStats _data;
         private readonly EnergyCore _energyCore;
         private readonly Rigidbody _rigidbody;
 
@@ -18,7 +19,7 @@ namespace RobotAction.Gameplay.Player.Mover
 
         public PlayerMover(
             Transform owner,
-            PlayerMoverData data,
+            PlayerMoveStats data,
             Rigidbody rigidbody,
             EnergyCore energyCore
         )

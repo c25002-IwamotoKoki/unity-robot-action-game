@@ -490,7 +490,7 @@ GameObject:
   - component: {fileID: 1210468209}
   - component: {fileID: 1210468208}
   m_Layer: 0
-  m_Name: WeaponPartSelector
+  m_Name: PartSelector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -508,7 +508,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47e389d3de8c5164ba801282ef52fcdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.Parts.Weapons.WeaponPartSelector
-  _catalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
+  _weaponCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
+  _moverCatalog: {fileID: 11400000, guid: 718f927fd4581a7438ebd9435be3077a, type: 2}
   _toggleSlotAction: {fileID: 8952413179347553744, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
   _submitWeaponAction: {fileID: -1763927073060513457, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
   _switchNextAction: {fileID: -1123759290947837586, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
@@ -558,7 +559,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5efdf84faeb17e64ebbc8b7cabff38c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.RobotBuild.RobotBuildEntryPoint
-  _weaponPartSelector: {fileID: 1210468208}
+  _partSelector: {fileID: 1210468208}
+  _readyAction: {fileID: 2850447447536751970, guid: ad559e2f91822d243b3fa7f70776205e, type: 3}
 --- !u!4 &1908704200
 Transform:
   m_ObjectHideFlags: 0

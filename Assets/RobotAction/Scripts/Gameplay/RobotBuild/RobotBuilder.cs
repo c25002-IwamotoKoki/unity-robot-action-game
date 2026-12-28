@@ -23,6 +23,31 @@ namespace RobotAction.Gameplay.RobotBuild
         [SerializeField] private bool _isSkipWeaponEquip;
 #endif
 
+        private void Awake()
+        {
+            var energyCore = new EnergyCore(_energyCoreData);
+
+            var playerMoveStats = new PlayerMoveStats(
+                moveSpeed: _playerMoverData.MoveSpeed,
+                defaultMaxSpeed: _playerMoverData.DefaultMaxSpeed,
+                moveEnergyCost: _playerMoverData.MoveEnergyCost,
+                boostSpeed: _playerMoverData.BoostSpeed,
+                boostEnergyCost: _playerMoverData.BoostEnergyCost,
+                boostMaxSpeed: _playerMoverData.BoostMaxSpeed,
+                maxSpeedDeceleration: _playerMoverData.MaxSpeedDeceleration
+            );
+
+            if (!_player.TryGetComponent(out Rigidbody playerRigidbody))
+            {
+                Debug.LogError("[RobotBuild]: PlayerにRigidbodyがありません。");
+                return;
+            }
+
+            IPlayerMover mover = new PlayerMover(_player.transform, playerMoveStats, playerRigidbody, energyCore);
+
+            _player.Initialize(mover, energyCore);
+        }
+
         private void Start()
         {
             //BattleScene以外での検証をする際武器の装備に依存させないためのガードの流れ
@@ -37,29 +62,7 @@ namespace RobotAction.Gameplay.RobotBuild
                 EquipWeapon(assemblyInfo.RightWeaponPartId, _player.RightWeaponPartsHandler);
                 EquipWeapon(assemblyInfo.LeftWeaponPartId, _player.LeftWeaponPartsHandler);
             }
-       
-            if (!_player.TryGetComponent(out Rigidbody playerRigidbody))
-            {
-                Debug.LogError("[RobotBuild]: PlayerにRigidbodyがありません。");
-                return;
-            }
-
-            var energyCore = new EnergyCore(_energyCoreData);
-
-            var playerMoveStats = new PlayerMoveStats(
-                moveSpeed:_playerMoverData.MoveSpeed,
-                defaultMaxSpeed:_playerMoverData.DefaultMaxSpeed,
-                moveEnergyCost:_playerMoverData.MoveEnergyCost,
-                boostSpeed: _playerMoverData.BoostSpeed,
-                boostEnergyCost: _playerMoverData.BoostEnergyCost,
-                boostMaxSpeed: _playerMoverData.BoostMaxSpeed,
-                maxSpeedDeceleration: _playerMoverData.MaxSpeedDeceleration
-            ); 
-
-            IPlayerMover mover = new PlayerMover(_player.transform, playerMoveStats, playerRigidbody, energyCore);
-
-            _player.Initialize(mover, energyCore);
-
+      
         }
 
         private void EquipWeapon(string partId,WeaponPartHandler handler)

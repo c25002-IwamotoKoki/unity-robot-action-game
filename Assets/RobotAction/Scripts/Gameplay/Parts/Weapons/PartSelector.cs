@@ -28,7 +28,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public event Action<IWeaponPartData> OnSelected;
         public event Action<RobotPartSlot> OnSlotChanged;
         public event Action OnSubmitted;
-        public event Action OnCanceled;
+        public event Action<RobotPartSlot> OnCanceled;
         public event Action<string, RobotPartSlot> OnSubmittedId;
 
         [SerializeField] private WeaponPartCatalog _weaponCatalog;
@@ -129,7 +129,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
 
             _slots[_currentSlotIndex].IsSubmitted = false;
 
-            OnCanceled?.Invoke();
+            OnCanceled?.Invoke(_slots[_currentSlotIndex].Value);
         }
 
         private void HandleToggle(InputAction.CallbackContext context)

@@ -71,9 +71,11 @@ namespace RobotAction.UI.Weapon
             }
         }
 
-        private void HandleCanceled()
+        //TODO: PartHudPresenter, 共通化後に Mover 等のキャンセル表示も対応する
+        //(RobotBuildEntryPoint 側の ID リセット用にイベントへ RobotPartSlot を追加したため、UI 側も先行してシグネチャを合わせている)
+        private void HandleCanceled(RobotPartSlot slot)
         {
-            switch (_currentSlot)
+            switch (slot)
             {
                 case RobotPartSlot.RightWeapon:
                     _hubView.SetRightUnsubmitted();

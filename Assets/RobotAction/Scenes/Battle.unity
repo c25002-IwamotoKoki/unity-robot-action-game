@@ -6421,8 +6421,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.RobotBuild.RobotBuilder
   _weaponCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
+  _moverCatalog: {fileID: 11400000, guid: 718f927fd4581a7438ebd9435be3077a, type: 2}
   _player: {fileID: 2837983383731569512}
-  _playerMoverData: {fileID: 11400000, guid: 7623f7e1364101f43a4ad8b817ae6f50, type: 2}
   _energyCoreData: {fileID: 11400000, guid: 8adaa8bf22d235c4c864d58742e8e410, type: 2}
   _isSkipWeaponEquip: 0
 --- !u!4 &1598645755

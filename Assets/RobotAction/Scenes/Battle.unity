@@ -6422,6 +6422,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: GamePlay::RobotAction.Gameplay.RobotBuild.RobotBuilder
   _weaponCatalog: {fileID: 11400000, guid: 11a1d67d80e81ce48aec73051d7e39f0, type: 2}
   _player: {fileID: 2837983383731569512}
+  _playerMoverData: {fileID: 11400000, guid: 7623f7e1364101f43a4ad8b817ae6f50, type: 2}
+  _energyCoreData: {fileID: 11400000, guid: 8adaa8bf22d235c4c864d58742e8e410, type: 2}
+  _isSkipWeaponEquip: 0
 --- !u!4 &1598645755
 Transform:
   m_ObjectHideFlags: 0
@@ -29043,8 +29046,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e20d915b41526724ba1d0df26e785c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: GamePlay::RobotAction.GamePlay.Player.PlayerController
-  _playerMoverData: {fileID: 11400000, guid: 7623f7e1364101f43a4ad8b817ae6f50, type: 2}
-  _energyCoreData: {fileID: 11400000, guid: 8adaa8bf22d235c4c864d58742e8e410, type: 2}
   _autoLockSensorData: {fileID: 11400000, guid: 4e81f192be36d1545b061ae9c3ae913b, type: 2}
   _lookData: {fileID: 11400000, guid: 603d8449c32fc6244b3cc00631a20ca5, type: 2}
   _rightWeaponHandler: {fileID: 4068262547798502247}

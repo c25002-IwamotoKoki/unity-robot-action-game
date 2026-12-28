@@ -1,4 +1,5 @@
 using RobotAction.Core.RobotAssembly;
+using RobotAction.Gameplay.Parts.Mover;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
 using System;
 using UnityEngine;
@@ -31,6 +32,7 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public event Action<string, RobotPartSlot> OnSubmittedId;
 
         [SerializeField] private WeaponPartCatalog _weaponCatalog;
+        [SerializeField] private MoverPartCatalog _moverCatalog;
         [SerializeField] private InputActionReference _toggleSlotAction;
         [SerializeField] private InputActionReference _submitWeaponAction;
         [SerializeField] private InputActionReference _switchNextAction;
@@ -43,10 +45,13 @@ namespace RobotAction.Gameplay.Parts.Weapons
         public void Awake()
         {
             _weaponCatalog.SetupDictionary();
+            _moverCatalog.SetupDictionary();
+
             _slots = new[]
             {
                 new SlotState(RobotPartSlot.RightWeapon,_weaponCatalog),
-                new SlotState(RobotPartSlot.LeftWeapon,_weaponCatalog)
+                new SlotState(RobotPartSlot.LeftWeapon,_weaponCatalog),
+                new SlotState(RobotPartSlot.Mover,_moverCatalog)
             };
         }
 
@@ -95,6 +100,10 @@ namespace RobotAction.Gameplay.Parts.Weapons
                 case RobotPartSlot.LeftWeapon:
                     id = _weaponCatalog.GetIdByIndex(_slots[_currentSlotIndex].CurrentSelectIndex);
                     _slots[_currentSlotIndex].IsSubmitted = true;
+                    break;
+
+                case RobotPartSlot.Mover:
+                    id = _moverCatalog.GetIdByIndex(_slots[_currentSlotIndex].CurrentSelectIndex);
                     break;
 
                 default:

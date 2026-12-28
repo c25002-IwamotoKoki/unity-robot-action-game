@@ -3,6 +3,7 @@
     public enum RobotPartSlot
     {
         RightWeapon,
-        LeftWeapon
+        LeftWeapon,
+        Mover,
     }
 }

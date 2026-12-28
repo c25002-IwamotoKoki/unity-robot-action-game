@@ -16,6 +16,7 @@ namespace RobotAction.Gameplay.RobotBuild
 
         private string _currentRightWeaponId;
         private string _currentLeftWeaponId;
+        private string _currentMoverPartId;
 
         private void OnEnable()
         {
@@ -33,13 +34,19 @@ namespace RobotAction.Gameplay.RobotBuild
 
         private void HandlePartSubmittedId(string id, RobotPartSlot slot)
         {
-            if (slot == RobotPartSlot.RightWeapon)
+            switch (slot)
             {
-                _currentRightWeaponId = id;
-            }
-            else
-            {
-                _currentLeftWeaponId = id;
+                case RobotPartSlot.RightWeapon:
+                    _currentRightWeaponId = id;
+                    break;
+
+                case RobotPartSlot.LeftWeapon:
+                    _currentLeftWeaponId = id;
+                    break;
+
+                case RobotPartSlot.Mover:
+                    _currentMoverPartId = id;
+                    break;
             }
         }
 
@@ -54,12 +61,13 @@ namespace RobotAction.Gameplay.RobotBuild
         private bool IsAllSubmitted()
         {
             return !string.IsNullOrEmpty(_currentRightWeaponId) &&
-                   !string.IsNullOrEmpty(_currentLeftWeaponId);
+                   !string.IsNullOrEmpty(_currentLeftWeaponId) &&
+                   !string.IsNullOrEmpty(_currentMoverPartId);
         }
 
         private void AllPartSelected()
         {
-            var info = new RobotAssemblyInfo(_currentRightWeaponId, _currentLeftWeaponId);
+            var info = new RobotAssemblyInfo(_currentRightWeaponId, _currentLeftWeaponId, _currentMoverPartId);
 
             CrossSceneRobotSession.CurrentAssemblyInfo = info;
             SceneManager.LoadScene(SceneNames.Battle);

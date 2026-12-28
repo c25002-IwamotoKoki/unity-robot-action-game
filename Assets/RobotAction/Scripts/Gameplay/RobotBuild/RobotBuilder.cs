@@ -2,6 +2,7 @@ using RobotAction.Core.Player;
 using RobotAction.Core.RobotAssembly;
 using RobotAction.Gameplay.Energy;
 using RobotAction.Gameplay.Parts;
+using RobotAction.Gameplay.Parts.Mover;
 using RobotAction.Gameplay.Parts.Weapons;
 using RobotAction.Gameplay.Parts.Weapons.Scriptables;
 using RobotAction.Gameplay.Player;
@@ -15,8 +16,8 @@ namespace RobotAction.Gameplay.RobotBuild
     public sealed class RobotBuilder : MonoBehaviour
     {
         [SerializeField] private WeaponPartCatalog _weaponCatalog;
+        [SerializeField] private MoverPartCatalog _moverCatalog;
         [SerializeField] private PlayerController _player;
-        [SerializeField] private PlayerMoverData _playerMoverData;
         [SerializeField] private EnergyCoreData _energyCoreData;
 
 #if UNITY_EDITOR
@@ -27,14 +28,17 @@ namespace RobotAction.Gameplay.RobotBuild
         {
             var energyCore = new EnergyCore(_energyCoreData);
 
+            var robotAssenblyInfo = CrossSceneRobotSession.CurrentAssemblyInfo;
+            var playerMoverData = _moverCatalog.GetById(robotAssenblyInfo.MoverPartId);
+
             var playerMoveStats = new PlayerMoveStats(
-                moveSpeed: _playerMoverData.MoveSpeed,
-                defaultMaxSpeed: _playerMoverData.DefaultMaxSpeed,
-                moveEnergyCost: _playerMoverData.MoveEnergyCost,
-                boostSpeed: _playerMoverData.BoostSpeed,
-                boostEnergyCost: _playerMoverData.BoostEnergyCost,
-                boostMaxSpeed: _playerMoverData.BoostMaxSpeed,
-                maxSpeedDeceleration: _playerMoverData.MaxSpeedDeceleration
+                moveSpeed: playerMoverData.MoveSpeed,
+                defaultMaxSpeed: playerMoverData.DefaultMaxSpeed,
+                moveEnergyCost: playerMoverData.MoveEnergyCost,
+                boostSpeed: playerMoverData.BoostSpeed,
+                boostEnergyCost: playerMoverData.BoostEnergyCost,
+                boostMaxSpeed: playerMoverData.BoostMaxSpeed,
+                maxSpeedDeceleration: playerMoverData.MaxSpeedDeceleration
             );
 
             if (!_player.TryGetComponent(out Rigidbody playerRigidbody))

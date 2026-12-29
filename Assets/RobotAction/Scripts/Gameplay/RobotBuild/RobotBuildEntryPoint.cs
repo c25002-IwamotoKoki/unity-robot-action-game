@@ -23,6 +23,7 @@ namespace RobotAction.Gameplay.RobotBuild
             EnableAction(_readyAction, HandleReady);
 
             _partSelector.OnSubmittedId += HandlePartSubmittedId;
+            _partSelector.OnCanceled += HandlePartCanceled;
         }
 
         private void OnDisable()
@@ -30,6 +31,7 @@ namespace RobotAction.Gameplay.RobotBuild
             DisableAction(_readyAction, HandleReady);
 
             _partSelector.OnSubmittedId -= HandlePartSubmittedId;
+            _partSelector.OnCanceled -= HandlePartCanceled;
         }
 
         private void HandlePartSubmittedId(string id, RobotPartSlot slot)
@@ -46,6 +48,24 @@ namespace RobotAction.Gameplay.RobotBuild
 
                 case RobotPartSlot.Mover:
                     _currentMoverPartId = id;
+                    break;
+            }
+        }
+
+        private void HandlePartCanceled(RobotPartSlot slot)
+        {
+            switch (slot)
+            {
+                case RobotPartSlot.RightWeapon:
+                    _currentRightWeaponId = null;
+                    break;
+
+                case RobotPartSlot.LeftWeapon:
+                    _currentLeftWeaponId = null;
+                    break;
+
+                case RobotPartSlot.Mover:
+                    _currentMoverPartId = null;
                     break;
             }
         }
